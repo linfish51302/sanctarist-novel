@@ -130,3 +130,35 @@ body {
     font-weight: bold;
     animation: goldBreathe 3s ease-in-out infinite;
 }
+/* 底部目錄按鈕與低調版權聲明 */
+        .toc-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            background: rgba(212, 175, 55, 0.05);
+            color: rgba(243, 229, 171, 0.85);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .toc-pill-btn:hover {
+            border-color: rgba(212, 175, 55, 0.75);
+            background: rgba(212, 175, 55, 0.14);
+            color: #ffe875;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+        }
+
+        .chapter-copyright {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: rgba(216, 206, 188, 0.42);
+            line-height: 1.7;
+        }
