@@ -75,6 +75,39 @@
             margin-top: 12px;
             opacity: 0.75;
         }
+
+        /* 底部目錄按鈕與低調版權聲明 */
+        .toc-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            background: rgba(212, 175, 55, 0.05);
+            color: rgba(243, 229, 171, 0.85);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .toc-pill-btn:hover {
+            border-color: rgba(212, 175, 55, 0.75);
+            background: rgba(212, 175, 55, 0.14);
+            color: #ffe875;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+        }
+
+        .chapter-copyright {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: rgba(216, 206, 188, 0.42);
+            line-height: 1.7;
+        }
     </style>
 </head>
 <body>
@@ -313,7 +346,7 @@
             <p>「不要告訴他我是英雄。」</p>
             <p>雷抬起滿是淚水的臉。</p>
             <p>「告訴他……」</p>
-            <p>詹姆斯想了想，露出淡淡的笑容。</p>
+            <p>詹姆斯想了想，露出淡淡笑容。</p>
             <p>「我只是他爸爸。」</p>
             <p>雷再也說不出話。</p>
             <p>詹姆斯最後拍了拍他的肩膀。</p>
@@ -394,8 +427,13 @@
         <!-- 底部返回導覽 -->
         <div class="nav-footer" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212, 175, 55, 0.2); margin-top: 50px; padding-top: 25px; gap: 10px;">
             <a href="index.html" class="magical-btn" style="padding: 10px 20px; font-size: 0.85rem; flex-shrink: 0;">← 返回首頁</a>
-            <span style="color: var(--gold-accent); font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.1em; text-align: center;">CHAPTER ZERO</span>
+            <a href="toc.html" class="toc-pill-btn">目錄</a>
             <a href="chapter1.html" class="magical-btn" style="padding: 10px 20px; font-size: 0.85rem; flex-shrink: 0;">第一章→</a>
+        </div>
+
+        <!-- 低調版權聲明 -->
+        <div class="chapter-copyright">
+            © 白魔法藝術工作室 White Magic Art Studio · 榆軒 Brian 原創作品《聖術師：失落的繼承者》，未經授權請勿轉載或商用。
         </div>
     </div>
 
