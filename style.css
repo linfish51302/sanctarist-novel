@@ -142,55 +142,63 @@ body {
     animation: goldBreathe 3s ease-in-out infinite;
 }
 
-/* 底部三鍵導覽列 */
+/* --- 底部三鍵質感導覽列 --- */
 .nav-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
-    margin-top: 50px;
-    padding-top: 25px;
-    gap: 10px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    margin-top: 55px;
+    padding-top: 28px;
+    gap: 12px;
 }
 
-/* 中間膠囊型目錄按鈕 */
+/* 中間「返回目錄」專屬低調奢華按鈕 */
 .toc-center-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     padding: 8px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    background: rgba(212, 175, 55, 0.06);
-    color: rgba(243, 229, 171, 0.9);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 0.18em;
+    color: rgba(212, 175, 55, 0.85);
+    background: rgba(212, 175, 55, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 999px;
     text-decoration: none;
     transition: all 0.3s ease;
-    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .toc-center-btn:hover {
+    color: #fff;
+    background: rgba(212, 175, 55, 0.2);
     border-color: rgba(212, 175, 55, 0.85);
-    background: rgba(212, 175, 55, 0.16);
-    color: #ffe875;
-    box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transform: translateY(-1px);
 }
 
-/* 極低調版權聲明（含上方細金線分隔） */
+/* --- 極低調、不搶戲的版權聲明 --- */
 .chapter-copyright {
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
     text-align: center;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: rgba(216, 206, 188, 0.42);
-    line-height: 1.7;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    color: rgba(216, 206, 188, 0.35);
+    transition: color 0.3s ease;
+    user-select: none;
 }
 
-/* 手機直向窄螢幕適配 */
-@media (max-width: 600px) {
+.chapter-copyright:hover {
+    color: rgba(212, 175, 55, 0.7);
+}
+
+/* 手機版微調：避免三個按鈕太擠 */
+@media (max-width: 480px) {
     .book-container {
         width: 92%;
         padding: 32px 16px;
@@ -201,20 +209,13 @@ body {
     }
 
     .nav-footer .magical-btn {
-        padding: 8px 9px;
-        font-size: 0.72rem;
-        letter-spacing: 0.03em;
+        padding: 8px 12px !important;
+        font-size: 0.78rem !important;
     }
 
-    .nav-footer .toc-center-btn {
-        padding: 7px 11px;
-        font-size: 0.72rem;
-        letter-spacing: 0.05em;
-    }
-
-    .chapter-copyright {
-        font-size: 0.62rem;
-        letter-spacing: 0.04em;
-        line-height: 1.65;
+    .toc-center-btn {
+        padding: 7px 12px;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
     }
 }
