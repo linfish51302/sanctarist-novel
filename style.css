@@ -109,6 +109,7 @@ body {
     box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
     transform: translateY(-2px);
 }
+
 /* 呼吸閃動燙金字特效 */
 @keyframes goldBreathe {
     0% {
@@ -130,35 +131,48 @@ body {
     font-weight: bold;
     animation: goldBreathe 3s ease-in-out infinite;
 }
-/* 底部目錄按鈕與低調版權聲明 */
-        .toc-pill-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 18px;
-            border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.32);
-            background: rgba(212, 175, 55, 0.05);
-            color: rgba(243, 229, 171, 0.85);
-            font-size: 0.8rem;
-            letter-spacing: 0.2em;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
 
-        .toc-pill-btn:hover {
-            border-color: rgba(212, 175, 55, 0.75);
-            background: rgba(212, 175, 55, 0.14);
-            color: #ffe875;
-            box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
-        }
+/* 底部三鍵導覽列 */
+.nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    margin-top: 50px;
+    padding-top: 25px;
+    gap: 10px;
+}
 
-        .chapter-copyright {
-            margin-top: 22px;
-            text-align: center;
-            font-size: 0.72rem;
-            letter-spacing: 0.14em;
-            color: rgba(216, 206, 188, 0.42);
-            line-height: 1.7;
-        }
+/* 中間膠囊型目錄按鈕 */
+.toc-center-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(212, 175, 55, 0.06);
+    color: rgba(243, 229, 171, 0.9);
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.toc-center-btn:hover {
+    border-color: rgba(212, 175, 55, 0.85);
+    background: rgba(212, 175, 55, 0.16);
+    color: #ffe875;
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+}
+
+/* 極低調版權聲明 */
+.chapter-copyright {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: rgba(216, 206, 188, 0.42);
+    line-height: 1.7;
+}
