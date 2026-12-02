@@ -80,7 +80,16 @@
             opacity: 0.75;
         }
     </style>
-</head>
+<style>
+.shot{margin:2em auto;width:100%;max-width:880px;text-align:center}
+.shot-frame{display:block;position:relative;width:100%;overflow:hidden;border:0;padding:0;background:#191919;cursor:pointer}
+.shot-frame img{width:100%;height:auto;display:block;margin:0}
+.shot-frame .memory{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 var(--cover,100%) 0 0);transition:clip-path .65s ease}
+.shot.drag .memory{transition:none}
+.shot label{display:block;color:inherit;font:14px/1.5 serif;margin:.7em auto 0}
+.shot input{width:min(230px,75%);height:32px;accent-color:#ae9266;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.shot-frame .memory{transition:none}}
+</style></head>
 <body>
 
     <!-- 魔法漂浮光點背景 -->
@@ -242,10 +251,7 @@
             <p>「等等，原來你約過會？」</p>
             <p>「去你的！」</p>
             <!-- 🌟 放置於指定位置的章節插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter1-2.png" alt="第一章插圖">
-                <div class="illustration-caption">✦ CHAPTER I ARTWORK ✦</div>
-            </div>
+            <figure class="shot" id="shot"><button type="button" class="shot-frame" aria-label="重看最後一球"><img src="chapter1-2.png" alt="雪地裡的柴克與查德"><img class="memory" src="last-shot.webp" alt=""></button><label for="shot-range">拉開雪景，重看最後一球</label><input id="shot-range" type="range" min="0" max="100" value="0"></figure>
             <p>兩人笑鬧了好一陣子。</p>
             <p>直到走過一個路口，查德才漸漸安靜下來。</p>
             <p>「不過說真的。」</p>
@@ -743,5 +749,21 @@
         </div>
     </div>
 
-</body>
+<script>
+(() => {
+ const shot = document.getElementById('shot');
+ const slider = shot.querySelector('input');
+ const button = shot.querySelector('button');
+ function reveal(value, dragging) {
+   slider.value = value;
+   shot.classList.toggle('drag', dragging);
+   shot.style.setProperty('--cover', (100-value)+'%');
+   button.setAttribute('aria-label', value === 100 ? '回到雪地' : '重看最後一球');
+   slider.setAttribute('aria-valuetext', '球場畫面 '+value+'%');
+ }
+ slider.addEventListener('input', () => reveal(Number(slider.value), true));
+ button.addEventListener('click', () => reveal(Number(slider.value) === 100 ? 0 : 100, false));
+ reveal(0,false);
+})();
+</script></body>
 </html>
