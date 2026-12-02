@@ -145,6 +145,26 @@
     .jessica-scene .tail-right img { transition: none; }
     .jessica-scene.tail-hidden .tail-left img { animation: none; }
 }
+/* 讓尾尖從針織外套側邊探出 */
+.jessica-scene .tail-window {
+    top: 70%;
+    width: 7%;
+    /* 衣服邊緣略微傾斜，毛根在交界處逐漸隱入陰影 */
+    mask-image: linear-gradient(96deg, transparent 3%, #000 16%);
+    -webkit-mask-image: linear-gradient(96deg, transparent 3%, #000 16%);
+}
+
+.jessica-scene .tail-right {
+    left: 68%;
+}
+
+.jessica-scene .tail-window img {
+    filter: saturate(.66) brightness(.88) blur(.35px);
+}
+
+.jessica-scene:not(.tail-hidden) .tail-right img {
+    transform: translateX(-62%);
+}
     </style>
 </head>
 <body>
@@ -897,7 +917,7 @@
         <!-- 底部返回導覽 -->
         <div class="nav-footer" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(212, 175, 55, 0.2); margin-top: 50px; padding-top: 25px; gap: 10px;">
             <a href="chapter1.html" class="magical-btn" style="padding: 10px 20px; font-size: 0.85rem; flex-shrink: 0;">← 上一章</a>
-            <a href="toc.html" class="toc-pill-btn">目錄</a>
+           <a href="toc.html" class="toc-center-btn">✦ 返回目錄 ✦</a>
             <a href="chapter3.html" class="magical-btn" style="padding: 10px 20px; font-size: 0.85rem; flex-shrink: 0;">下一章 →</a>
         </div>
 
