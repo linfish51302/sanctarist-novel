@@ -5,42 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>第二章：東湖教會 - 聖術師：失落的繼承者</title>
     <link rel="stylesheet" href="style.css">
-   .jessica-scene {
-    overflow: visible;
-    margin-bottom: 3.8rem;
-}
-
-.jessica-scene .jessica-photo {
-    border-radius: inherit;
-}
-
-.jessica-hint {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    padding: .65rem 0;
-    text-align: center;
-    font-family: "Noto Serif TC", "Songti TC", serif;
-    font-size: .8rem;
-    line-height: 1.5;
-    letter-spacing: .12em;
-    color: #d8b778;
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-    .jessica-hint {
-        width: max-content;
-        left: 50%;
-        transform: translateX(-50%);
-        background-image: linear-gradient(
-            110deg, #be9b60 8%, #eed6a0 42%, #cfaa6a 58%, #e6c88b 90%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-}    <style>
+    <style>
         /* 閱讀頁面專屬排版優化 */
         .book-container {
             background: linear-gradient(135deg, rgba(18, 18, 18, 0.75), rgba(10, 10, 10, 0.85)), 
@@ -199,6 +164,42 @@
 
 .jessica-scene:not(.tail-hidden) .tail-right img {
     transform: translateX(-62%);
+}
+.jessica-scene {
+    overflow: visible;
+    margin-bottom: 3.8rem;
+}
+
+.jessica-scene .jessica-photo {
+    border-radius: inherit;
+}
+
+.jessica-hint {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: .65rem 0;
+    text-align: center;
+    font-family: "Noto Serif TC", "Songti TC", serif;
+    font-size: .8rem;
+    line-height: 1.5;
+    letter-spacing: .12em;
+    color: #d8b778;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .jessica-hint {
+        width: max-content;
+        left: 50%;
+        transform: translateX(-50%);
+        background-image: linear-gradient(
+            110deg, #be9b60 8%, #eed6a0 42%, #cfaa6a 58%, #e6c88b 90%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
 }
     </style>
 </head>
