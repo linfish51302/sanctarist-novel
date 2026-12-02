@@ -201,14 +201,20 @@ body {
     }
 
     .nav-footer .magical-btn {
-        padding: 8px 10px;
-        font-size: 0.74rem;
-        letter-spacing: 0.04em;
+        padding: 8px 9px;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
     }
 
     .nav-footer .toc-center-btn {
         padding: 7px 11px;
-        font-size: 0.74rem;
-        letter-spacing: 0.06em;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+    }
+
+    .chapter-copyright {
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        line-height: 1.65;
     }
 }
