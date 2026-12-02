@@ -80,6 +80,71 @@
             margin-top: 12px;
             opacity: 0.75;
         }
+        .jessica-scene {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, .4);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.jessica-scene:focus-visible {
+    outline: 2px solid #e5be70;
+    outline-offset: 4px;
+}
+
+.jessica-scene .jessica-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 兩個小窗口貼著外套下襬，只露出躲在身後的尾尖 */
+.jessica-scene .tail-window {
+    position: absolute;
+    top: 73.5%;
+    width: 8%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tail-right { left: 67.6%; }
+.tail-left  { right: 51%; transform: scaleX(-1); }
+
+.jessica-scene .tail-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateX(-102%);
+}
+
+.jessica-scene .tail-right img {
+    transform: translateX(-55%);
+    transition: transform .24s ease-out;
+}
+
+.jessica-scene.tail-hidden .tail-right img {
+    transform: translateX(-102%);
+}
+
+.jessica-scene.tail-hidden .tail-left img {
+    animation: jessica-tail-peek .8s .35s both;
+}
+
+@keyframes jessica-tail-peek {
+    0%, 100% { transform: translateX(-102%); }
+    35%, 62% { transform: translateX(-65%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jessica-scene .tail-right img { transition: none; }
+    .jessica-scene.tail-hidden .tail-left img { animation: none; }
+}
     </style>
 </head>
 <body>
@@ -208,6 +273,30 @@
             <p>亞當熱情地摟住他的肩膀。</p>
             <p>柴克正想把對方的手撥開，目光卻忽然停在潔西卡身後。</p>
             <p>剛才是不是有什麼東西動了一下？</p>
+            <button type="button" class="jessica-scene"
+        aria-label="看看潔西卡身後有什麼">
+    <img class="jessica-photo" src="chapter2-jessica.png"
+         alt="潔西卡站在東湖教會大廳，笑著望向柴克。">
+
+    <span class="tail-window tail-right" aria-hidden="true">
+        <img src="chapter2-tail.png" alt="">
+    </span>
+    <span class="tail-window tail-left" aria-hidden="true">
+        <img src="chapter2-tail.png" alt="">
+    </span>
+</button>
+
+<script>
+(() => {
+    const scene = document.currentScript.previousElementSibling;
+    scene.addEventListener('click', () => {
+        const hidden = scene.classList.toggle('tail-hidden');
+        scene.setAttribute('aria-label', hidden
+            ? '再看一次潔西卡身後的尾巴'
+            : '看看潔西卡身後有什麼');
+    });
+})();
+</script>
             <p>他微微側過身。</p>
             <p>一小截赤紅色的尾巴，正從潔西卡身後悄悄探出來。</p>
             <p>那尾巴蓬鬆得不像話，末端還泛著極淡的橘紅光芒。</p>
