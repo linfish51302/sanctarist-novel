@@ -81,6 +81,20 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch3-insert{margin:2rem auto;text-align:center}
+.ch3-frame{display:block;position:relative;width:100%;padding:0;border:1px solid #776140;border-radius:7px;overflow:hidden;background:#151412;cursor:pointer;box-sizing:border-box}
+.ch3-frame:focus-visible{outline:2px solid #ebce92;outline-offset:3px}
+.ch3-frame img{display:block;width:100%;height:auto}
+.ch3-frame canvas,.ch3-frame .ch3-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ch3-glass{touch-action:pan-y}
+#ch3-glass img{filter:blur(1.8px);transition:filter .8s}
+#ch3-glass.clear img{filter:blur(0)}
+.ch3-layer{opacity:0;transition:opacity .42s ease}
+.ch3-layer.shown{opacity:1}
+.ch3-hint{display:block;margin:.6rem auto;color:#d7ba82;font-size:.83rem;letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){.ch3-frame img{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -273,6 +287,7 @@
             <p>窗外仍飄著雪。</p>
             <p>柴克靠在窗邊，一手捧著馬克杯，望著後院被白雪覆蓋的景色。</p>
             <p>杯中的熱氣在玻璃上凝結出一層薄霧。</p>
+<figure class="ch3-insert"><button class="ch3-frame" type="button" id="ch3-glass" aria-label="在霧上輕劃一筆，或點一下"><img src="ch3-window.webp" alt="從馬克杯旁的窗戶望向積雪的後院。"><canvas width="960" height="540" aria-hidden="true"></canvas></button><figcaption class="ch3-hint" aria-live="polite">在霧上輕劃一筆，或點一下</figcaption></figure>
             <p>他伸出食指，漫不經心地在玻璃上畫了一道線。</p>
             <p>接著是第二道。</p>
             <p>第三道。</p>
@@ -423,6 +438,7 @@
             <p>「……下面？」</p>
             <p>他蹲下身，試著摸索地板，卻沒有發現任何異狀。</p>
             <p>直到指尖碰觸到舊地毯的邊緣。</p>
+<figure class="ch3-insert"><button class="ch3-frame" type="button" id="ch3-floor" aria-label="輕觸毯角"><img src="ch3-rug.webp" alt="一張舊地毯鋪在廚房的木地板上。"><img class="ch3-layer" src="ch3-ring.webp" alt=""><img class="ch3-layer" src="ch3-stairs.webp" alt=""></button><figcaption class="ch3-hint" aria-live="polite">輕觸毯角</figcaption></figure>
             <p>柴克停住。他慢慢掀開地毯。</p>
             <p>底下的木地板上，赫然出現一道極細的縫隙。</p>
             <p>那道縫沿著地板延伸，形成一個方形。</p>
@@ -920,5 +936,86 @@
         </div>
     </div>
 
+<script>
+(() => {
+ const floor=document.querySelector('#ch3-floor');
+ const glass=document.querySelector('#ch3-glass');
+ function hint(button,text){
+   button.setAttribute('aria-label',text);
+   button.nextElementSibling.textContent=text;
+ }
+ const layers=floor.querySelectorAll('.ch3-layer');
+ const captions=['輕觸毯角','沿著木板的縫，找找看','階梯通往黑暗深處。輕點重看'];
+ let step=0;
+ floor.addEventListener('click',()=>{
+   step=(step+1)%3;
+   layers.forEach((layer,i)=>layer.classList.toggle('shown',step>i));
+   hint(floor,captions[step]);
+ });
+ const canvas=glass.querySelector('canvas');
+ const ctx=canvas.getContext('2d');
+ const mist=document.createElement('canvas');
+ mist.width=canvas.width;mist.height=canvas.height;
+ const m=mist.getContext('2d');
+ const vapor=m.createRadialGradient(425,290,40,425,290,620);
+ vapor.addColorStop(0,'rgba(221,226,222,.88)');
+ vapor.addColorStop(.58,'rgba(215,224,223,.73)');
+ vapor.addColorStop(1,'rgba(209,220,222,.09)');
+ m.fillStyle=vapor;m.fillRect(0,0,960,540);
+ for(let i=0;i<3500;i++){
+   m.fillStyle='rgba(250,251,248,.14)';
+   m.fillRect(Math.random()*960,Math.random()*540,1,1+Math.random()*2);
+ }
+ const triangles=[[0,2,4,0],[1,3,5,1]];
+ const vertices=Array.from({length:6},(_,i)=>{
+   const angle=(i/3-.5)*Math.PI;
+   return [466+131*Math.cos(angle),274+131*Math.sin(angle)];
+ });
+ function fog(){
+   ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,960,540);
+   ctx.drawImage(mist,0,0);
+   ctx.globalCompositeOperation='destination-out';
+   ctx.lineWidth=10;ctx.lineCap='round';ctx.lineJoin='round';
+ }
+ function line(a,b){
+   ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
+ }
+ let pointer=null,last=null,opened=false,frame=0;
+ function point(e){
+   const r=canvas.getBoundingClientRect();
+   return [(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height];
+ }
+ fog();
+ glass.addEventListener('pointerdown',e=>{
+   if(opened||!e.isPrimary||e.button!==0)return;
+   pointer=e.pointerId;last=point(e);glass.setPointerCapture(pointer);
+ });
+ glass.addEventListener('pointermove',e=>{
+   if(e.pointerId!==pointer)return;
+   const next=point(e);line(last,next);last=next;
+ });
+ glass.addEventListener('pointerup',()=>{pointer=null});
+ glass.addEventListener('pointercancel',()=>{pointer=null;if(!opened)fog()});
+ glass.addEventListener('click',()=>{
+   cancelAnimationFrame(frame);opened=!opened;
+   glass.classList.toggle('clear',opened);
+   hint(glass,opened?'六芒星浮現。輕點重看':'在霧上輕劃一筆，或點一下');
+   if(!opened){fog();return}
+   const start=performance.now();
+   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+   function draw(now){
+     const progress=duration?Math.min(6,6*(now-start)/duration):6;
+     triangles.forEach((tri,t)=>tri.slice(0,3).forEach((index,i)=>{
+       const p=Math.max(0,Math.min(1,progress-3*t-i));
+       if(!p)return;
+       const a=vertices[index],b=vertices[tri[i+1]];
+       line(a,[a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p]);
+     }));
+     if(progress<6)frame=requestAnimationFrame(draw);
+   }
+   draw(start);
+ });
+})();
+</script>
 </body>
 </html>
