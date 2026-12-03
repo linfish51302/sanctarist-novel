@@ -81,6 +81,19 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.c4-shot{margin:2.2rem auto;text-align:center;width:100%}
+.c4-button{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;padding:0;border:1px solid #786444;background:#151311;border-radius:7px;cursor:pointer}
+.c4-button:focus-visible{outline:2px solid #ecd29d;outline-offset:4px}
+.c4-button img{display:block;width:100%;height:auto}
+.c4-button .c4-layer,.c4-button canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c4-layer{opacity:0;transition:opacity .42s ease}
+.c4-layer.visible{opacity:1}
+.c4-hint{margin-top:.55rem;font: .82rem/1.6 Georgia,serif;letter-spacing:.1em;color:#d4b984}
+#c4-power img{transition:filter .55s}
+#c4-power.dim img{filter:brightness(.37)}
+@media(prefers-reduced-motion:reduce){.c4-button img{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -255,6 +268,7 @@
             <p>「你到底是誰？」</p>
             <p>男人沒有回答。</p>
             <p>他只是緩緩抬起右手。</p>
+<figure class="c4-shot"><button id="c4-bob" class="c4-button" type="button" aria-label="留意他的右手"><img src="ch4-neighbor.webp" alt="鮑勃緩緩抬起右手。"><img class="c4-layer" src="ch4-ink.webp" alt=""><img class="c4-layer" src="ch4-reveal.webp" alt=""></button><figcaption class="c4-hint">留意他的右手</figcaption></figure>
             <p>下一秒，黑色液體竟從他的指尖滲出，沿著手背不斷向上蔓延。</p>
             <p>柴克瞪大眼睛。</p>
             <p>「什麼……？」</p>
@@ -430,6 +444,7 @@
             <p>「把手拿開！」</p>
             <p>柴克笑了。</p>
             <p>「那我更要按了。」</p>
+<figure class="c4-shot"><button id="c4-power" class="c4-button" type="button" aria-label="按下電源"><img src="ch4-power.webp" alt="柴克的指尖停在舊筆電的電源鍵上方。"><canvas width="1000" height="562" aria-hidden="true"></canvas></button><figcaption class="c4-hint">按下電源</figcaption></figure>
             <p>啪。</p>
             <p>電源啟動。</p>
             <p>「你這小鬼——！」</p>
@@ -690,5 +705,82 @@
         </div>
     </div>
 
+<script>
+(() => {
+  const bob = document.querySelector('#c4-bob');
+  const power = document.querySelector('#c4-power');
+  const layers = bob.querySelectorAll('.c4-layer');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = [];
+  let observer;
+  function label(button, text) {
+    button.setAttribute('aria-label', text);
+    button.nextElementSibling.textContent = text;
+  }
+  function transform() {
+    observer?.disconnect();
+    timers.forEach(clearTimeout);
+    timers.length = 0;
+    layers.forEach(layer => layer.classList.remove('visible'));
+    label(bob, '留意他的右手');
+    timers.push(setTimeout(() => layers[0].classList.add('visible'), 650));
+    timers.push(setTimeout(() => {
+      layers[1].classList.add('visible');
+      label(bob, '輕點重看偽裝融解');
+    }, 2200));
+  }
+  bob.addEventListener('click', transform);
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) transform();
+    }, {threshold: .5});
+    observer.observe(bob);
+  } else label(bob,'輕點觀看變化');
+
+  const ctx = power.querySelector('canvas').getContext('2d');
+  const alphabet = '01357ABCDEF<>[]{}';
+  let frame;
+  function draw(t) {
+    ctx.clearRect(0,0,1000,562);
+    // Physical power indicator and visible LCD, mapped to the still.
+    ctx.fillStyle = '#a9ffbd';
+    ctx.shadowColor = '#68ff94'; ctx.shadowBlur = 7;
+    ctx.beginPath(); ctx.arc(746,397,3,0,2*Math.PI); ctx.fill();
+    ctx.save();
+    ctx.beginPath();ctx.rect(290,67,496,253);ctx.clip();
+    ctx.font = '12px monospace';
+    const rows = Math.min(19, Math.max(0, Math.floor((t-180)/45)));
+    for (let row=0;row<rows;row++) {
+      let line='';
+      for (let k=0;k<18+row%7*5;k++)
+        line+=k%8===7?' ':alphabet[(row*13+k*7+Math.floor(t/170))%alphabet.length];
+      ctx.fillStyle = row%3===0?'#98f3b2':'#59be88';
+      ctx.fillText(line,299,82+row*13);
+    }
+    ctx.restore();
+    power.classList.toggle('dim',t>1080);
+    for (let i=0;i<23;i++) {
+      const u=Math.min(1,Math.max(0,(t-1450-i*50)/1250));
+      if (!u) continue;
+      ctx.globalAlpha=.25+.55*u;
+      ctx.fillStyle='#a2ffd0'; ctx.font=(11+7*u)+'px monospace';
+      ctx.fillText(alphabet[i%alphabet.length],624+(i%5)*19+u*(62+(i%4)*15),
+        180+Math.sin(i*3)*82-u*(75+i%6*14));
+    }
+    ctx.globalAlpha=1;ctx.shadowBlur=0;
+  }
+  power.addEventListener('click', () => {
+    cancelAnimationFrame(frame);
+    const start=performance.now();
+    function tick(now) {
+      const t=reduced.matches?4000:now-start;
+      draw(t);
+      if(t<4000) frame=requestAnimationFrame(tick);
+      else label(power,'輕點重看開機');
+    }
+    frame=requestAnimationFrame(tick);
+  });
+})();
+</script>
 </body>
 </html>
