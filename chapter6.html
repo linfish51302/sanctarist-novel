@@ -81,6 +81,25 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.c6-scene{margin:2em 0;text-align:center;min-width:0}
+.c6-frame{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:#141311;box-shadow:0 0 0 1px #8a703f80;perspective:900px}
+.c6-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.c6-pan{overflow-x:auto;height:100%;scrollbar-width:thin;scrollbar-color:#957c50 #171612}
+.c6-pan img{width:147%;max-width:none;object-position:center 46%}
+.c6-pan.c6-close img{width:270%;object-position:95% 44%}
+.c6-button{background:transparent;border:0;color:#e7ce91;font:inherit;font-size:.84rem;letter-spacing:.06em;min-height:44px;padding:4px 10px;cursor:pointer}
+.c6-button:focus-visible,.c6-pan:focus-visible,.c6-frame:focus-visible{outline:2px solid #efda9d;outline-offset:-3px}
+button.c6-frame{display:block;width:100%;padding:0;border:0;cursor:pointer}
+.c6-leaf{position:absolute;inset-block:0;width:50%;background:url('chapter6-assets/door.webp') no-repeat;background-size:200% 100%;transition:transform 1.35s ease-in-out;backface-visibility:hidden}
+.c6-left{left:0;background-position:left;transform-origin:left}
+.c6-right{right:0;background-position:right;transform-origin:right}
+.c6-on .c6-left{transform:rotateY(94deg)}
+.c6-on .c6-right{transform:rotateY(-94deg)}
+img.c6-fog{position:absolute;inset:0;opacity:0;clip-path:inset(100% 0 0);transition:clip-path 2.5s ease .35s,opacity .5s ease .35s}
+.c6-on img.c6-fog{clip-path:inset(0);opacity:1}
+@media(prefers-reduced-motion:reduce){.c6-leaf,img.c6-fog{transition:none}}
+</style>
 </head>
 <body>
 
@@ -335,6 +354,10 @@
             <p>「真令人安心。」</p>
 
             <p class="scene-time-location">東湖地下教會，長廊。</p>
+<figure class="c6-scene" aria-label="探索地下教會長廊">
+  <div class="c6-frame"><div class="c6-pan" tabindex="0" aria-label="可左右滑動的長廊"><img loading="lazy" src="chapter6-assets/hall.webp" alt="克里斯在長廊回望，左側通向星芒大廳，右牆留有古老壁畫。"></div></div>
+  <figcaption><button type="button" class="c6-button" data-pan="0">望向大廳</button><button type="button" class="c6-button" data-pan=".5">跟上克里斯</button><button type="button" class="c6-button" data-pan="1">細看壁畫</button></figcaption>
+</figure>
             <p>他們繼續沿著長廊前進。</p>
             <p>道路兩側分布著不同區域。</p>
             <p>訓練室、醫療中心、客房、資料室，以及許多柴克連用途都猜不出來的設施。</p>
@@ -542,6 +565,10 @@
             <p class="scene-time-location">東湖地下教會，訓練室。</p>
             <p>訓練室比半座體育館還要大。</p>
             <p>柴克站在入口，忍不住張大嘴巴。</p>
+<figure class="c6-scene" data-open="推開訓練室的門" data-close="掩上門">
+  <button type="button" class="c6-frame" aria-label="推開訓練室的門" aria-pressed="false"><img loading="lazy" src="chapter6-assets/room.webp" alt="黑石訓練室裡，綁馬尾的安娜站在亞當和潔西卡旁，朝入口揮手。"><span class="c6-leaf c6-left"></span><span class="c6-leaf c6-right"></span></button>
+  <figcaption><button type="button" class="c6-button" aria-pressed="false">推開訓練室的門</button></figcaption>
+</figure>
             <p>黑色合金地板上刻著巨大的圓形雷紋。高處排列著數十組感應裝置，牆面則嵌滿各式機械結構。</p>
             <p>整座空間散發著一種結合科技與神祕力量的奇特氣息。</p>
             <p>「Z！」</p>
@@ -636,6 +663,10 @@
             <p>「懂了。」</p>
             <p>安娜笑得差點握不住劍。</p>
             <p>克里斯搖搖頭，按下控制台上的按鈕。</p>
+<figure class="c6-scene" data-open="啟動殘痕投影" data-close="收起投影">
+  <button type="button" class="c6-frame" aria-label="啟動殘痕投影" aria-pressed="false"><img loading="lazy" src="chapter6-assets/room.webp" alt="黑石訓練室裡，綁馬尾的安娜站在亞當和潔西卡旁，朝入口揮手。"><img class="c6-fog" loading="lazy" src="chapter6-assets/active.webp" alt="金色雷光沿機械骨架升起，黑霧在半空凝聚。"></button>
+  <figcaption><button type="button" class="c6-button" aria-pressed="false">啟動殘痕投影</button></figcaption>
+</figure>
             <p>訓練場中央的地板緩緩開啟。</p>
             <p>一座大型機械裝置升了起來。</p>
             <p>金色雷光沿著機械骨架流動，最後在半空中交織成一團不斷翻湧的黑霧。</p>
@@ -936,5 +967,34 @@
         </div>
     </div>
 
+<script>
+(() => {
+  const pan = document.querySelector('.c6-pan');
+  function centerHall() { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; }
+  centerHall();
+  pan.closest('figure').querySelectorAll('[data-pan]').forEach(button => {
+    button.addEventListener('click', () => {
+      const fraction = Number(button.dataset.pan);
+      pan.classList.toggle('c6-close', fraction === 1);
+      pan.scrollTo({left: fraction * (pan.scrollWidth - pan.clientWidth),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
+  });
+  document.querySelectorAll('.c6-scene[data-open]').forEach(scene => {
+    const frame = scene.querySelector('.c6-frame');
+    const caption = scene.querySelector('.c6-button');
+    function toggle() {
+      const on = scene.classList.toggle('c6-on');
+      const label = on ? scene.dataset.close : scene.dataset.open;
+      frame.setAttribute('aria-label', label);
+      frame.setAttribute('aria-pressed', String(on));
+      caption.setAttribute('aria-pressed', String(on));
+      caption.textContent = label;
+    }
+    frame.addEventListener('click', toggle);
+    caption.addEventListener('click', toggle);
+  });
+})();
+</script>
 </body>
 </html>
