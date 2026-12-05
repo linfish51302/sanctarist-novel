@@ -81,6 +81,46 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch10-scene{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#1b1716;border:1px solid #735b3b;border-radius:5px}
+.ch10-scene>img{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ch10-scene button{position:absolute;border:0;padding:0}
+.ch10-doorway{position:absolute;left:29.2%;top:3.8%;width:41.3%;height:96.2%;perspective:58vw;pointer-events:none}
+.ch10-game .ch10-door{height:100%;width:100%;inset:0;transform-origin:left;transform:rotateY(calc(var(--angle,0)*1deg));background:#1e1916 url(chapter10-games/door.webp) center/100% 100% no-repeat;box-shadow:inset 0 0 2vw #000,0 0 12px #0008;transition:transform .52s cubic-bezier(.15,.7,.15,1);pointer-events:auto;touch-action:pan-y}
+.ch10-door:active{transition:none}
+.ch10-game[data-state] .ch10-door{pointer-events:none}
+.ch10-scene .ch10-capture{width:93%;object-fit:fill;opacity:0;transition:opacity .12s;mask-image:radial-gradient(ellipse 28% 52% at 53% 56%,#000 69%,transparent 100%);transform-origin:53% 86%}
+.ch10-scene .ch10-puddle{position:absolute;left:34%;bottom:14%;width:37%;height:10%;pointer-events:none;opacity:0;transform:scale(.38,.65);background:radial-gradient(ellipse at 64% 39%,#85654555 0,transparent 16%),radial-gradient(ellipse,#030405 33%,#121010cc 52%,transparent 72%);border-radius:48% 52% 43% 57%}
+.ch10-game[data-state=capture] .ch10-scene .ch10-capture{opacity:1}
+.ch10-game[data-state=dissolve] .ch10-scene .ch10-capture{animation:blackwater-drop .95s cubic-bezier(.47,.07,.77,.75) both}
+.ch10-game[data-state=dissolve] .ch10-scene .ch10-puddle{animation:blackwater-drain 1.3s ease-in-out both}
+@keyframes blackwater-drop{
+  0%{opacity:1;transform:scale(1);filter:brightness(1)}
+  34%{opacity:.92;transform:scale(.99,.93);filter:brightness(.75) blur(1px)}
+  72%{opacity:.64;transform:scale(.97,.25) skewX(-5deg);filter:brightness(.22) blur(2px)}
+  100%{opacity:0;transform:scale(.82,.02);filter:brightness(.1) blur(3px)}
+}
+@keyframes blackwater-drain{
+  0%{opacity:0;transform:scale(.38,.65)}
+  50%{opacity:.94;transform:scale(1,.85)}
+  100%{opacity:0;transform:scale(.14,.18)}
+}
+.ch10-chapel>img{transform-origin:47% 69%;transform:scale(calc(1 + var(--reach,0)*.17))}
+.ch10-chapel .ch10-hotspot{inset:0;width:100%;height:100%;background:transparent;touch-action:none}
+.ch10-chapel .ch10-lightning{opacity:0;mask-image:linear-gradient(to right,#000 30%,#000c 48%,transparent 77%)}
+.ch10-game[data-state=interrupted] .ch10-chapel .ch10-lightning{animation:chapel-light .92s ease-out both}
+@keyframes chapel-light{0%{opacity:0}20%{opacity:1}48%{opacity:.8}100%{opacity:.68}}
+.ch10-controls{text-align:center;margin:1em 0}.novel-content .ch10-game .ch10-controls p{min-height:1.6em;color:#e8cf9f;margin:.5em 0;text-indent:0;text-align:center;font-size:.9rem;line-height:1.6}
+.ch10-game button{font:inherit;color:#f1d59d;border:1px solid #866a45;background:#231c17;border-radius:4px;min-height:44px;padding:8px 22px;cursor:pointer;user-select:none;-webkit-touch-callout:none}
+#ch10-reach-button{touch-action:none}.ch10-game button:focus-visible{outline:2px solid #ffe3ab;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.ch10-door,.ch10-capture{transition:none!important}.ch10-chapel>img{transform:none}.ch10-game[data-state=dissolve] .ch10-scene .ch10-capture,.ch10-game[data-state=dissolve] .ch10-scene .ch10-puddle{animation:none}.ch10-game[data-state=interrupted] .ch10-chapel .ch10-lightning{animation:none;opacity:.7}}
+
+.ch10-game{margin:1.6em 0 2em}
+.ch10-game *{box-sizing:border-box}
+.ch10-game .ch10-scene img{margin:0;border-radius:0}
+.ch10-game .ch10-scene button{border:0;padding:0}
+.ch10-game .ch10-door,.ch10-game .ch10-hotspot{min-height:0}
+</style>
 </head>
 <body>
 
@@ -185,6 +225,15 @@
             <p>「柴克！」</p>
 
             <p class="scene-time-location">東湖地下教會，213號客房。</p>
+            <section class="ch10-game" id="ch10-room213" aria-label="推開 213 號房門">
+            <div class="ch10-scene">
+            <img loading="lazy" src="chapter10-games/room.webp" alt="克里斯與持長柄雙頭劍的安娜站在 213 號門口，房內窗簾拉上">
+            <div class="ch10-puddle" aria-hidden="true"></div>
+            <img class="ch10-capture" loading="lazy" src="chapter10-games/capture.webp" alt="" aria-hidden="true">
+            <div class="ch10-doorway"><button class="ch10-door" type="button" aria-label="推開 213 號房門"></button></div>
+            </div>
+            <div class="ch10-controls"><p role="status">點一下門扇，或向右推開。</p><button id="ch10-door-button" type="button">推開房門</button></div>
+            </section>
             <p>砰！</p>
             <p>213號房門狠狠撞上牆壁。</p>
             <p>「柴克！」</p>
@@ -722,11 +771,14 @@
             <p>那雙眼睛深處，浮現出一絲難以察覺的笑意。</p>
             <p>柴克的指尖即將碰上對方。</p>
 
-            <!-- 🌟 放置於指定位置的第二張插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter10-2(2).png" alt="第十章插圖二">
-                <div class="illustration-caption">✦ CHAPTER X ARTWORK II ✦</div>
+            <section class="ch10-game" id="ch10-reach" aria-label="只差一點">
+            <div class="ch10-scene ch10-chapel">
+            <img loading="lazy" src="chapter10-games/chapel.webp" alt="破舊教堂裡，柴克伸手靠近持有詹姆斯外貌的男人">
+            <img class="ch10-lightning" loading="lazy" src="chapter10-games/chapel-light.webp" alt="" aria-hidden="true">
+            <button class="ch10-hotspot" type="button" aria-label="按住畫面，靠近詹姆斯"></button>
             </div>
+            <div class="ch10-controls"><p role="status">按住約一秒半。</p><button id="ch10-reach-button" type="button">按住畫面</button></div>
+            </section>
 
             <p>就在這時——</p>
             <p>「柴克——！」</p>
@@ -760,5 +812,114 @@
         </div>
     </div>
 
+<script>
+(() => {
+const room=document.querySelector('#ch10-room213');
+const door=room.querySelector('.ch10-door');
+const doorButton=room.querySelector('#ch10-door-button');
+const roomLine=room.querySelector('p');
+let startX;
+let suppressClick=false;
+function swing(){
+  if(room.dataset.state)return;
+  room.dataset.state='capture';
+  room.style.setProperty('--angle',105);
+  door.tabIndex=-1;
+  roomLine.textContent='鮑勃從後方攬住柴克。黑水纏住柴克，遮住了他的嘴。';
+  doorButton.disabled=true;
+  setTimeout(()=>{
+    room.dataset.state='dissolve';
+    roomLine.textContent='黑水猛地往下沉。';
+    setTimeout(()=>{
+      room.dataset.state='empty';
+      roomLine.textContent='黑水滲進地縫。柴克不見了。';
+      doorButton.textContent='再看一次';
+      doorButton.disabled=false;
+    },1350);
+  },2050);
+}
+door.onpointerdown=event=>{
+  if(!event.isPrimary||event.button!==0||room.dataset.state)return;
+  startX=event.clientX;
+  suppressClick=false;
+  door.setPointerCapture(event.pointerId);
+};
+door.onpointermove=event=>{
+  if(startX===undefined||room.dataset.state)return;
+  const travel=event.clientX-startX;
+  if(Math.abs(travel)>6)suppressClick=true;
+  room.style.setProperty('--angle',Math.max(0,Math.min(80,travel)));
+};
+door.onpointerup=event=>{
+  if(startX===undefined)return;
+  const travel=event.clientX-startX;
+  startX=undefined;
+  if(travel>=18)swing();
+  else room.style.setProperty('--angle',0);
+};
+door.onlostpointercapture=()=>{
+  startX=undefined;
+  if(!room.dataset.state)room.style.setProperty('--angle',0);
+};
+door.onclick=event=>{if(event.detail===0||!suppressClick)swing()};
+doorButton.onclick=()=>{
+  if(room.dataset.state==='empty'){
+    delete room.dataset.state;
+    room.style.setProperty('--angle',0);
+    roomLine.textContent='點一下門扇，或向右推開。';
+    doorButton.textContent='推開房門';
+    door.tabIndex=0;
+    suppressClick=false;
+  }else swing();
+};
+const reach=document.querySelector('#ch10-reach');
+const reachButton=reach.querySelector('#ch10-reach-button');
+const reachLine=reach.querySelector('p');
+let frame=0;
+function approach(){
+  if(frame||reach.dataset.state)return;
+  const begin=performance.now();
+  function tick(now){
+    const progress=Math.min(1,(now-begin)/1450);
+    reach.style.setProperty('--reach',progress);
+    if(progress===1){
+      frame=0;
+      reach.dataset.state='interrupted';
+      reachLine.textContent='翡翠雷光從背後照了過來。';
+      reachButton.textContent='再看一次';
+    }else frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+}
+function release(){
+  if(!frame)return;
+  cancelAnimationFrame(frame);
+  frame=0;
+  reach.style.setProperty('--reach',0);
+}
+for(const button of [reach.querySelector('.ch10-hotspot'),reachButton]){
+  let replay=false;
+  button.onpointerdown=event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    replay=reach.dataset.state==='interrupted';
+    if(replay)return;
+    button.setPointerCapture(event.pointerId);
+    approach();
+  };
+  button.onpointerup=release;
+  button.onlostpointercapture=release;
+  button.oncontextmenu=event=>event.preventDefault();
+  button.onclick=event=>{
+    if(!reach.dataset.state&&event.detail===0)approach();
+    else if(reach.dataset.state&&button===reachButton&&(replay||event.detail===0)){
+      delete reach.dataset.state;
+      reach.style.setProperty('--reach',0);
+      reachLine.textContent='按住約一秒半。';
+      reachButton.textContent='按住畫面';
+    }
+  };
+}
+})();
+</script>
 </body>
 </html>
