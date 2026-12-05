@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第七箭</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 60% 35%,#14271f,#0c1210 55%,#090c0a);color:#ece7d9;font-family:"Songti TC",Georgia,serif;display:grid;place-items:center}main{width:min(100%,1080px);padding:clamp(16px,4vw,50px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #85734969;margin-bottom:16px}h1{font-size:clamp(24px,4vw,42px);font-weight:500;letter-spacing:.08em;margin:0 0 12px}small{color:#cbb783;letter-spacing:.12em}.scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #a38d5769;border-radius:5px;background:#09110c}.scene img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:opacity .72s;pointer-events:none}.later{opacity:0}body[data-state=floor] #floor,body[data-state=dream] #dream{opacity:1}#spark{position:absolute;left:71%;top:40%;width:5px;height:5px;border-radius:50%;background:#fff2b7;box-shadow:0 0 7px 4px #ffcb5c,0 0 22px 10px #d79a3e77;opacity:0;transition:opacity .45s}body[data-state=hold] #spark{opacity:1}#stream{position:absolute;inset:0;pointer-events:none}#stream i{position:absolute;width:2px;height:5px;background:#99ffcd9e;box-shadow:0 0 6px #79ffc1;animation:flow 1.8s linear infinite}body[data-state=hold] #stream i{animation-play-state:paused}body[data-state=floor] #stream,body[data-state=dream] #stream{opacity:0}@keyframes flow{from{transform:translateY(-12px);opacity:0}45%{opacity:1}to{transform:translateY(30px);opacity:0}}footer{text-align:center}#line{min-height:1.6em;font-size:clamp(16px,2.3vw,21px);letter-spacing:.1em}button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:inherit;color:#f1d79a;background:#1e211b;border:1px solid #a18b5b;padding:13px 30px;border-radius:3px;letter-spacing:.13em;cursor:pointer}button:focus-visible{outline:2px solid #ffda84;outline-offset:4px}button:disabled{opacity:.6}a{color:#c9bc9e;font-size:14px;display:inline-block;margin-top:24px} @media(prefers-reduced-motion:reduce){.scene img,#spark{transition:none}#stream i{animation:none}}
+#motes,.focus{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.1s}
+#motes i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#fffbea;box-shadow:0 0 4px 2px #ffcd63,0 0 14px #efa52c;animation:glimmer var(--time) ease-in-out infinite alternate;animation-delay:var(--delay)}
+#motes i:nth-child(5n){
+  width:clamp(22px,3.6vw,48px); height:clamp(22px,3.6vw,48px);
+  background:radial-gradient(circle,#fffdf0 0 4%,#ffdc69 7%,#e99b23a3 18%,#ce85143b 42%,transparent 71%);
+  box-shadow:none
+}
+#motes i:nth-child(5n)::after{
+  content:"";position:absolute;inset:14%;background:#fff3ac;
+  clip-path:polygon(50% 0,55% 43%,100% 50%,55% 56%,50% 100%,45% 56%,0 50%,45% 43%)
+}
+#motes::before{
+  content:"";position:absolute;inset:-5%;
+  background:radial-gradient(ellipse at 27% 59%,#ffc8486b,transparent 27%),radial-gradient(ellipse at 73% 31%,#ffd56866,transparent 24%);
+  animation:mistlight 6s ease-in-out infinite alternate
+}
+@keyframes mistlight{from{opacity:.12;transform:translateX(-1%)}to{opacity:.85;transform:translateX(2%)}}
+@keyframes glimmer{
+  0%,18%{opacity:.04;transform:translate(-2px,5px) scale(.45)}
+  64%{opacity:1;transform:translate(1px,-2px) scale(1.08)}
+  100%{opacity:.2;transform:translate(3px,-8px) scale(.65)}
+}
+[data-state=dream] #motes,body[data-state^=breath] .focus{opacity:1}
+.focus{background:center/cover url(chris.webp)}
+.focus::after{content:"";position:absolute;inset:0;background:inherit;filter:blur(4px);mask-image:radial-gradient(ellipse at 20% 77%,transparent 8%,black 48%);transition:opacity 1.5s}
+[data-state=breath-in] .focus::after{opacity:.55}
+[data-state=breath-out] .focus::after{opacity:0}
+@media(prefers-reduced-motion:reduce){#motes i,#motes::before{animation:none;opacity:.6}.focus,.focus::after,#motes{transition:none}}
+
+body{display:block;min-height:0;background:#101410}main{width:100%;padding:0}
+.scene{border:0;border-radius:0}footer{padding:6px 8px 10px}
+#line{font-size:14px;line-height:20px;min-height:20px;margin:3px 0 5px}
+button{font-size:15px;min-height:44px;padding:6px 18px;background:transparent;border-color:#71603c}
+</style><main><div class="scene"><img src="draw.webp" alt="柴克在翡翠綠色的訓練場拉弓"><div id="stream" aria-hidden="true"></div><i id="spark"></i><img id="floor" class="later" src="floor.webp" alt="" aria-hidden="true"><img id="dream" class="later" src="dream.webp" alt="" aria-hidden="true"><div id="motes" aria-hidden="true"></div></div><footer><p id="line" role="status"></p><button type="button" id="hold">按住弓弦</button></footer></main><script>
+const key=document.querySelector('#hold'),line=document.querySelector('#line'),stream=document.querySelector('#stream');
+for(let i=0;i<28;i++){const dot=document.createElement('i');dot.style.left=(55+(i*17)%44)+'%';dot.style.top=(5+(i*19)%83)+'%';dot.style.animationDelay=-(i%9)/5+'s';stream.append(dot)}
+const motes=document.querySelector('#motes');
+for(let i=0;i<43;i++){
+  const dot=document.createElement('i');
+  dot.style.cssText='left:'+((i*37+11)%99)+'%;top:'+((i*57+19)%97)+'%;--size:'+(1+i%3)+'px;--time:'+(2+i%6*.37)+'s;--delay:-'+(i*.63)+'s';
+  motes.append(dot);
+}
+function state(value,text,label){document.body.dataset.state=value;line.textContent=text;key.textContent=label}
+function reset(){key.disabled=false;state('ready','按住弓弦，再鬆開手指。','按住弓弦')}
+function start(){if(document.body.dataset.state==='ready')state('hold','綠光之間，多了一顆金點。','鬆開手指')}
+function release(){if(document.body.dataset.state!=='hold')return;key.disabled=true;state('floor','箭從弦上滑落。','箭已落地');setTimeout(()=>{state('dream','進入神秘的空間。','再玩一次');key.disabled=false},1650)}
+key.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||document.body.dataset.state==='dream')return;key.setPointerCapture(e.pointerId);start()};
+key.onpointerup=release;key.onpointercancel=()=>{if(document.body.dataset.state==='hold')reset()};
+key.oncontextmenu=e=>e.preventDefault();
+key.onkeydown=e=>{if([' ','Enter'].includes(e.key)&&['ready','hold'].includes(document.body.dataset.state)){e.preventDefault();if(!e.repeat)start()}};
+key.onkeyup=e=>{if([' ','Enter'].includes(e.key)&&document.body.dataset.state==='hold'){e.preventDefault();release()}};
+
+key.onclick=e=>{
+  if(document.body.dataset.state==='dream')reset();
+  else if(e.detail===0 && document.body.dataset.state==='ready'){start();setTimeout(release,700)}
+};
+window.addEventListener('blur',()=>{if(document.body.dataset.state==='hold')reset()});
+reset();
+</script></html>
