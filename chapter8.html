@@ -81,6 +81,31 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch8-game .scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #826945;border-radius:6px;background:#241c16}
+.ch8-game .scene{container-type:inline-size}
+.ch8-game .scene img{width:100%;height:100%;object-fit:cover;display:block}
+.ch8-game .caption{text-align:center;margin:1em 0 2em}
+.ch8-game button{border:1px solid #947541;border-radius:4px;background:#241e16;color:#ffe0a2;padding:12px 20px;font:inherit;cursor:pointer;min-height:44px}.ch8-game button:focus-visible{outline:2px solid #ffe6af;outline-offset:3px}
+#ch8-alpha .scene{aspect-ratio:918/517}
+.ch8-game .scene .barrier{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .75s ease-out}
+.ch8-game[data-state=light] .barrier{opacity:1}
+.ch8-game .alpha{position:absolute;left:27.2%;top:28.4%;width:8.72%;aspect-ratio:80/110;touch-action:none;cursor:grab;transform:translate(-50%,-50%);padding:0;border:0;background:none;transition:opacity .75s ease-out}
+.ch8-game .alpha::before{content:"";position:absolute;inset:0;background:url(chapter8-games/alpha.webp) center / contain no-repeat;filter:drop-shadow(0 0 6px #ed922e65)}
+.ch8-game[data-state=light] .alpha{opacity:0;pointer-events:none}
+.ch8-game .flight img{transform-origin:35% 70%;transform:scale(2.3)}
+.ch8-game[data-state=lift] .flight img{animation:ch8-lift 1.3s both}
+.ch8-game[data-state=air] .flight img{transform:none}
+@keyframes ch8-lift{0%{transform:scale(2.3)}12%{transform:scale(2.38) translateY(1.5%)}100%{transform:scale(1)}}
+#ch8-grip{touch-action:none;user-select:none;-webkit-touch-callout:none}
+@media(prefers-reduced-motion:reduce){.ch8-game .scene .barrier,.ch8-game .alpha{transition:none}.ch8-game[data-state=lift] .flight img{animation:none;transform:none}}
+
+.ch8-game{margin:1.6em 0 2em;text-align:center}
+.ch8-game .scene{box-sizing:border-box}
+.ch8-game .scene img{margin:0;border-radius:0}
+.ch8-game .caption{margin:.6em 0 0}
+.novel-content .ch8-game .caption p{margin:0 0 .5em;text-indent:0;text-align:center;font-size:.9rem;color:#e0c58d;line-height:1.5}
+</style>
 </head>
 <body>
 
@@ -131,6 +156,7 @@
             <p>一點。</p>
             <p>再一點。</p>
             <p>就在距離不到半尺時——</p>
+            <section class="ch8-game" aria-label="阿法靠近瑞秋" id="ch8-alpha"><div class="scene"><img loading="lazy" src="chapter8-games/chamber.webp" alt="雷與傑西站在密室，瑞秋漂浮在兩人之間"><img class="barrier" loading="lazy" src="chapter8-games/starlight.webp" alt="" aria-hidden="true"><button class="alpha" aria-label="將阿法推近瑞秋"></button></div><div class="caption"><p id="ch8-alpha-line" role="status">往右拖動阿法，靠近瑞秋。</p><button id="ch8-push">推近阿法</button></div></section>
             <p>嗡。</p>
             <p>一道金色波紋突然從瑞秋身上向外擴散。</p>
             <p>阿法猛地停住。</p>
@@ -711,6 +737,7 @@
             <p>下一秒——</p>
             <p>一隻手突然攬住他的腰。</p>
             <p>世界猛地向下墜去。</p>
+            <section class="ch8-game" aria-label="抓穩了" id="ch8-flight"><div class="scene flight"><img loading="lazy" src="chapter8-games/snow.webp" alt="雷攬著柴克升到雪地上空，柴克抱緊相框"></div><div class="caption"><p id="ch8-flight-line" role="status">雷伸手攬住了柴克。</p><button id="ch8-grip">按住，抓穩</button></div></section>
             <p>不。</p>
             <p>不是向下。</p>
             <p>是地面正在迅速遠離！</p>
@@ -814,5 +841,82 @@
         </div>
     </div>
 
+<script>
+(() => {
+const alphaSection=document.querySelector('#ch8-alpha');
+const alpha=alphaSection.querySelector('.alpha');
+const alphaLine=document.querySelector('#ch8-alpha-line');
+const push=document.querySelector('#ch8-push');
+const restingPosition=27.2;
+const boundaryPosition=34;
+let distance=restingPosition;
+let dragStart;
+function moveAlpha(position){
+  distance=Math.max(restingPosition,Math.min(boundaryPosition,position));
+  alpha.style.left=distance+'%';
+  if(distance<boundaryPosition)return;
+  alphaSection.dataset.state='boundary';
+  alphaLine.textContent='阿法停在了半空。';
+  push.disabled=true;
+  setTimeout(()=>{
+    const finish=()=>{
+      alphaSection.dataset.state='light';
+      distance=restingPosition;
+      alpha.style.left=restingPosition+'%';
+      alphaLine.textContent='阿法被彈回，星雷在瑞秋身邊亮起。';
+      push.textContent='再玩一次';
+      push.disabled=false;
+    };
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      finish();
+    }else{
+      alpha.animate([{left:boundaryPosition+'%'},{left:'23%'},{left:restingPosition+'%'}],{duration:340,easing:'ease-out'}).onfinish=finish;
+    }
+  },450);
+}
+alpha.onpointerdown=event=>{
+  if(alphaSection.dataset.state||!event.isPrimary||event.button!==0)return;
+  dragStart={x:event.clientX,distance};
+  alpha.setPointerCapture(event.pointerId);
+};
+alpha.onpointermove=event=>{
+  if(!dragStart||alphaSection.dataset.state)return;
+  moveAlpha(dragStart.distance+100*(event.clientX-dragStart.x)/alpha.parentElement.clientWidth);
+};
+alpha.onlostpointercapture=()=>{dragStart=null};
+function pushAlpha(){
+  if(alphaSection.dataset.state==='light'){
+    delete alphaSection.dataset.state;
+    alphaLine.textContent='往右拖動阿法，靠近瑞秋。';
+    push.textContent='推近阿法';
+  }else if(!alphaSection.dataset.state)moveAlpha(distance+3.4);
+}
+push.onclick=pushAlpha;
+alpha.onclick=event=>{if(event.detail===0&&!alphaSection.dataset.state)pushAlpha()};
+const flight=document.querySelector('#ch8-flight');
+const grip=document.querySelector('#ch8-grip');
+const flightLine=document.querySelector('#ch8-flight-line');
+function lift(){
+  if(flight.dataset.state)return;
+  flight.dataset.state='lift';
+  flightLine.textContent='風從耳邊掠過。';
+  grip.disabled=true;
+  setTimeout(()=>{
+    flight.dataset.state='air';
+    flightLine.textContent='地面正在遠離。你還緊緊抱著相框。';
+    grip.textContent='再玩一次';
+    grip.disabled=false;
+  },1300);
+}
+grip.onpointerdown=event=>{if(event.isPrimary&&event.button===0)lift()};
+grip.onclick=()=>{
+  if(flight.dataset.state==='air'){
+    delete flight.dataset.state;
+    flightLine.textContent='雷伸手攬住了柴克。';
+    grip.textContent='按住，抓穩';
+  }else lift();
+};
+})();
+</script>
 </body>
 </html>
