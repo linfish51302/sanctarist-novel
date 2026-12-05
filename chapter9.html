@@ -81,6 +81,47 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch9-game .scene{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1c161b;border:1px solid #775b3f;border-radius:5px}
+.ch9-game .scene img{display:block;position:absolute;width:100%;height:100%;object-fit:cover;inset:0;pointer-events:none}
+#ch9-seal .scene img{transform:scale(calc(1 + var(--p)*.055));transform-origin:55% 54%}
+.ch9-game .gold{--reach:calc(var(--p)*82%);mask-image:radial-gradient(ellipse at 54% 56%,black 0,black var(--reach),transparent calc(var(--reach) + 18%));opacity:var(--p)}
+#ch9-seal[data-done] .gold{mask-image:none}
+.ch9-game .ink,.ch9-game .lock-flare{position:absolute;inset:0;pointer-events:none}
+.ch9-game .ink{opacity:calc(.17 + var(--p)*.44);background:
+ radial-gradient(ellipse at 20% 53%,#040307 2%,transparent 48%),
+ radial-gradient(ellipse at 91% 58%,#0a0710 3%,transparent 40%);
+ animation:ch9-ink-swell 4s ease-in-out infinite alternate}
+@keyframes ch9-ink-swell{to{transform:translate(8%,2%) scale(1.2) skewX(-12deg)}}
+.ch9-game .lock-flare{opacity:0;background:radial-gradient(ellipse at 54% 56%,#ffd48366 0%,transparent 37%);mix-blend-mode:screen}
+#ch9-seal[data-done] .lock-flare{animation:ch9-lock-snap 1.25s both}
+@keyframes ch9-lock-snap{0%{opacity:0}24%{opacity:.86}100%{opacity:0}}
+#ch9-coffin{--progress:0;--lift:0}
+#ch9-coffin[data-unlocked] .scene{touch-action:pan-y;cursor:grab}
+#ch9-coffin[data-unlocked] .scene:active{cursor:grabbing}
+#ch9-coffin .coffin-top{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .55s}
+#ch9-coffin[data-unlocked] .coffin-top{opacity:1}
+#ch9-coffin .lid{inset:auto;left:var(--lid-x,12.65%);top:var(--lid-y,25.7%);width:var(--lid-w,74.7%);height:var(--lid-h,48.1%);object-fit:fill;transform:translateX(calc(var(--lift)*135%));filter:drop-shadow(10px 9px 8px #000c)}
+#ch9-coffin[data-unlocked] .light,#ch9-coffin[data-unlocked] .marks{visibility:hidden}
+#ch9-coffin .light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 55%,#a557e870,transparent 50%);opacity:var(--violet,0)}
+#ch9-coffin .marks{position:absolute;inset:auto 0 8%;display:flex;justify-content:center;gap:10px}
+.ch9-game .marks i{height:4px;width:20px;background:#d5a5ff;box-shadow:0 0 9px #d383ff;transition:opacity .2s}
+.ch9-game .marks i.off{opacity:.14;box-shadow:none}
+.ch9-game .controls{text-align:center}
+.novel-content .ch9-game .controls p{min-height:1.6em;margin:.6em 0;color:#e1c89d;text-indent:0;text-align:center;font-size:.9rem;line-height:1.6}
+.ch9-game button{font:inherit;color:#f1d39b;border:1px solid #866a45;background:#201a16;border-radius:4px;min-height:44px;padding:8px 24px;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ch9-game button:focus-visible,.ch9-game input:focus-visible{outline:2px solid #ffe3ab;outline-offset:4px}
+.ch9-game .hotspot{position:absolute;inset:0;background:transparent;border:0;padding:0;min-height:0;width:100%;height:100%}
+.ch9-game .hotspot:focus-visible{outline-offset:-5px}
+.ch9-game input{width:min(80%,420px);height:44px;accent-color:#c4a36c;vertical-align:middle;cursor:ew-resize}
+.ch9-game [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ch9-game .marks i,#ch9-coffin .coffin-top{transition:none}.ch9-game .ink,.ch9-game .lock-flare{animation:none!important}#ch9-seal .scene img{transform:none}}
+
+.ch9-game{margin:1.6em 0 2em}
+.ch9-game .scene{box-sizing:border-box}
+.ch9-game .scene img{margin:0;border-radius:0}
+.ch9-game button,.ch9-game input{box-sizing:border-box}
+</style>
 </head>
 <body>
 
@@ -150,6 +191,10 @@
             <p>男人轉頭看向他。</p>
             <p>「這個人死了十五年。」</p>
             <p>他將手按上胸口。</p>
+            <section class="ch9-game" id="ch9-seal" aria-label="魔神的監獄" style="--p:0">
+            <div class="scene"><img loading="lazy" src="chapter9-games/prison-unbound.webp" alt="廢棄教堂裡，魔神把手按在詹姆斯的胸口"><img class="gold" loading="lazy" src="chapter9-games/prison.webp" alt="" aria-hidden="true"><div class="ink" aria-hidden="true"></div><div class="lock-flare" aria-hidden="true"></div><button class="hotspot" type="button" aria-label="按住胸口"></button></div>
+            <div class="controls"><p role="status">按住胸口約一秒半，看看黑霧如何撞上封印。</p><button class="action" type="button">按住胸口</button></div>
+            </section>
             <p>金色星芒再次浮現，沿著胸膛交錯延伸，宛如一道道鎖鏈。</p>
             <p>「卻還在反抗我。」</p>
             <p>鮑勃沒有回答。</p>
@@ -416,6 +461,10 @@
             <p>雷的目光落在他的手指上。</p>
             <p>那枚象徵約爾森家主身分的「鳴之戒」，正泛著淡淡的紫光。</p>
             <p>傑西將掌心按上棺蓋。</p>
+            <section class="ch9-game" id="ch9-coffin" aria-label="血脈鎖鑰">
+            <div class="scene"><img class="closed" loading="lazy" src="chapter9-games/closed.webp" alt="傑西戴著鳴之戒，將手按上閉合的銀灰棺蓋"><div class="light" aria-hidden="true"></div><div class="marks" aria-hidden="true"><i></i><i></i><i></i></div><div class="coffin-top" aria-hidden="true"><img class="interior" loading="lazy" src="chapter9-games/crypt.webp" alt=""><img class="lid" loading="lazy" src="chapter9-games/lid.webp" alt=""></div><button class="hotspot" type="button" aria-label="按住掌印"></button></div>
+            <div class="controls"><p role="status">按住傑西的掌印約一秒半，解除三道封印。</p><button class="action" type="button">按住掌印</button><input type="range" min="0" max="100" value="0" aria-label="推開棺蓋" hidden></div>
+            </section>
             <p>鮮血與紫色雷光交融，沿著古老紋路緩緩流動。</p>
             <p>第一道封印熄滅。</p>
             <p>接著是第二道。</p>
@@ -594,5 +643,129 @@
         </div>
     </div>
 
+<script>
+(() => {
+function hold(buttons, onProgress, onDone, onRetry){
+  let frame=0, complete=false;
+  function start(){
+    if(frame||complete)return;
+    const started=performance.now();
+    function tick(now){
+      const p=Math.min(1,(now-started)/1500);
+      onProgress(p);
+      if(p===1){
+        frame=0;
+        complete=true;
+        onDone();
+      }else frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function release(){
+    if(!frame)return;
+    cancelAnimationFrame(frame);
+    frame=0;
+    onProgress(0);
+  }
+  for(const button of buttons){
+    let retryOnClick=false;
+    button.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      retryOnClick=complete;
+      if(complete)return;
+      button.setPointerCapture(e.pointerId);
+      start();
+    };
+    button.onpointerup=release;
+    button.onpointercancel=release;
+    button.onlostpointercapture=release;
+    button.oncontextmenu=e=>e.preventDefault();
+    button.onclick=e=>{
+      if(complete){
+        if(button!==buttons[1]||(e.detail>0&&!retryOnClick))return;
+        complete=false;
+        onRetry();
+      }else if(e.detail===0){
+        start();
+      }
+    };
+  }
+
+}
+const seal=document.querySelector('#ch9-seal');
+const sealAction=seal.querySelector('.action');
+const sealLine=seal.querySelector('p');
+hold([seal.querySelector('.hotspot'),sealAction],p=>{
+  seal.style.setProperty('--p',p);
+},()=>{
+  seal.dataset.done='';
+  sealLine.textContent='金色星芒在胸膛交錯，像一道道收緊的鎖鏈。';
+  sealAction.textContent='再看一次';
+},()=>{
+  delete seal.dataset.done;
+  seal.style.setProperty('--p',0);
+  sealLine.textContent='按住胸口約一秒半，看看黑霧如何撞上封印。';
+  sealAction.textContent='按住胸口';
+});
+const coffin=document.querySelector('#ch9-coffin');
+const coffinAction=coffin.querySelector('.action');
+const coffinLine=coffin.querySelector('p');
+const slider=coffin.querySelector('input');
+const marks=[...coffin.querySelectorAll('.marks i')];
+const topView=coffin.querySelector('.coffin-top');
+const target=coffin.querySelector('.hotspot');
+function slide(){
+  const amount=Number(slider.value);
+  coffin.style.setProperty('--lift',amount/100);
+  if(amount===100){
+    coffinLine.textContent='棺木裡空無一物。';
+    coffinAction.hidden=false;
+    coffinAction.textContent='再玩一次';
+    topView.setAttribute('role','img');
+    topView.setAttribute('aria-label','石蓋滑開後，棺木裡空無一物');
+    topView.removeAttribute('aria-hidden');
+  }else{
+    coffinLine.textContent='一寸。再一寸。';
+    coffinAction.hidden=true;
+    topView.setAttribute('aria-hidden','true');
+  }
+}
+slider.oninput=slide;
+const crypt=coffin.querySelector('.scene');
+let drag;
+crypt.onpointerdown=event=>{
+  if(slider.hidden||!event.isPrimary||event.button!==0)return;
+  drag={start:event.clientX,amount:Number(slider.value)};
+  crypt.setPointerCapture(event.pointerId);
+};
+crypt.onpointermove=event=>{
+  if(!drag)return;
+  slider.value=Math.round(drag.amount+(event.clientX-drag.start)*160/crypt.clientWidth);
+  slide();
+};
+crypt.onlostpointercapture=()=>{drag=null};
+hold([target,coffinAction],p=>{
+  coffin.style.setProperty('--violet',Math.sin(p*Math.PI)*.85);
+  marks.forEach((mark,i)=>mark.classList.toggle('off',p>=.3+i*.29));
+},()=>{
+  coffin.dataset.unlocked='';
+  target.hidden=true;
+  coffinAction.hidden=true;
+  slider.hidden=false;
+  slider.focus({preventScroll:true});
+  coffinLine.textContent='喀。三道封印都熄滅了。直接把畫面裡的石蓋往右拖，或滑動下方的控制條。';
+},()=>{
+  delete coffin.dataset.unlocked;
+  target.hidden=false;
+  slider.hidden=true;
+  slider.value=0;
+  slide();
+  coffinAction.hidden=false;
+  coffinAction.textContent='按住掌印';
+  coffinLine.textContent='按住傑西的掌印約一秒半，解除三道封印。';
+  marks.forEach(mark=>mark.classList.remove('off'));
+});
+})();
+</script>
 </body>
 </html>
