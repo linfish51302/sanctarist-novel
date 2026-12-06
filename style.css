@@ -29,6 +29,11 @@ body {
     justify-content: center;
     align-items: center;
     position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 /* 魔法漂浮光點背景動畫 */
