@@ -8,6 +8,7 @@
     <style>
         /* 閱讀頁面專屬排版優化 */
         .book-container {
+            box-sizing: border-box;
             background: linear-gradient(135deg, rgba(18, 18, 18, 0.75), rgba(10, 10, 10, 0.85)), 
                         url('cover2.png') no-repeat center center;
             background-size: cover;
@@ -16,8 +17,10 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.15);
             padding: 40px 30px;
             max-width: 800px;
+            width: 92%;
             margin: 40px auto;
             position: relative;
+            overflow-x: hidden;
         }
 
         .novel-content {
@@ -59,6 +62,7 @@
 
         .chapter-illustration img {
             width: 100%;
+            max-width: 100%;
             height: auto;
             border-radius: 8px;
             border: 1px solid rgba(212, 175, 55, 0.4); /* 金屬微光邊框 */
@@ -80,19 +84,29 @@
             margin-top: 12px;
             opacity: 0.75;
         }
+
+        @media (max-width: 600px) {
+            .book-container {
+                width: 94%;
+                padding: 28px 16px;
+                margin: 20px auto;
+            }
+        }
     </style>
 <style>
-.ch12-scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #765a3a;border-radius:6px;background:#1c1715;isolation:isolate}
-.ch12-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ch12-game button{font:inherit;color:#ebcf98;background:#231c18;border:1px solid #866e47;border-radius:4px;padding:8px 18px;min-height:44px;cursor:pointer}
+.ch12-game{margin:1.5em 0 2em;max-width:100%;overflow:hidden}
+.ch12-game *{box-sizing:border-box}
+.ch12-scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #765a3a;border-radius:6px;background:#1c1715;isolation:isolate}
+.ch12-scene>img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;pointer-events:none}
+.ch12-game button{font:inherit;color:#ebcf98;background:#231c18;border:1px solid #866e47;border-radius:4px;padding:8px 18px;min-height:44px;cursor:pointer;max-width:100%}
 .ch12-game button:focus-visible{outline:2px solid #ffdf9b;outline-offset:3px}
 .ch12-game .ch12-hotspot{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;outline-offset:-4px;touch-action:pan-y;user-select:none}
-#ch12-book .ch12-scene{min-height:clamp(230px,54vw,360px);perspective:900px}
+#ch12-book .ch12-scene{min-height:clamp(200px,50vw,360px);perspective:900px}
 #ch12-book .ch12-scene>.ch12-opened{opacity:var(--turn,0)}
-.ch12-spread{position:absolute;inset:22% 18% 12%;opacity:clamp(0,calc(var(--turn,0)*2 - .15),1);pointer-events:none}
+.ch12-spread{position:absolute;inset:22% 18% 12%;opacity:clamp(0,calc(var(--turn,0)*2 - .15),1);pointer-events:none;overflow:hidden}
 .ch12-book-caption{margin:.65em auto;max-width:34em;padding:.35em .85em;color:#e3c99a}
 .ch12-book-caption[hidden]{display:none}
-.ch12-leaf{position:absolute;left:50%;right:0;inset-block:0;background:linear-gradient(100deg,#a48052,#e4c996 22%,#ae8c5e);transform-origin:left;transform:rotateY(calc(var(--turn,0)*-180deg));opacity:clamp(0,calc((1 - var(--turn,0))*4),1);border-radius:0 5px 5px 0;box-shadow:3px 3px 15px #35201566}
+.ch12-leaf{position:absolute;left:50%;right:0;inset-block:0;background:linear-gradient(100deg,#a48052,#e4c996 22%,#ae8c5e);transform-origin:left;transform:rotateY(calc(var(--turn,0)*-180deg));opacity:clamp(0,calc((1 - var(--turn,0))*4),1);border-radius:0 5px 5px 0;box-shadow:3px 3px 15px #35201566;backface-visibility:hidden}
 #ch12-book[data-open] .ch12-hotspot{pointer-events:none}
 #ch12-eileen{--forge:0}
 #ch12-eileen .ch12-sword{opacity:var(--forge);mask-image:radial-gradient(ellipse at 70% 61%,#000 calc(var(--forge)*85%),transparent calc(var(--forge)*85% + 22%))}
@@ -103,10 +117,7 @@
 .ch12-controls{text-align:center}
 .novel-content .ch12-game .ch12-controls p{margin:.6em 0;min-height:1.6em;color:#e3c99a;text-indent:0;text-align:center;font-size:.9rem;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.ch12-leaf,.ch12-spark{display:none}.ch12-spread{transform:none}}
-
-.ch12-game{margin:1.5em 0 2em}
-.ch12-game *{box-sizing:border-box}
-.ch12-game .ch12-scene img{margin:0;border-radius:0;max-width:none}
+.ch12-game .ch12-scene img{margin:0;border-radius:0}
 .ch12-game .ch12-book-caption{font-size:1rem;text-align:center;line-height:1.8}
 </style>
 </head>
@@ -263,7 +274,7 @@
             <p>他握緊拳頭。</p>
             <p>「他們一步步削弱了你父親留下的封印。」</p>
             <p>柴克再次看向書頁。</p>
-            <p>「所以，爸爸的封印並不是自己失效的。」</p>
+            <p>「所以，爸爸的封印並不是自己失效了。」</p>
             <p>「不是。」</p>
             <p>雷搖頭。</p>
             <p>「是有人刻意破壞了它。」</p>
