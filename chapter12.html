@@ -81,6 +81,34 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch12-scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #765a3a;border-radius:6px;background:#1c1715;isolation:isolate}
+.ch12-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ch12-game button{font:inherit;color:#ebcf98;background:#231c18;border:1px solid #866e47;border-radius:4px;padding:8px 18px;min-height:44px;cursor:pointer}
+.ch12-game button:focus-visible{outline:2px solid #ffdf9b;outline-offset:3px}
+.ch12-game .ch12-hotspot{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;outline-offset:-4px;touch-action:pan-y;user-select:none}
+#ch12-book .ch12-scene{min-height:clamp(230px,54vw,360px);perspective:900px}
+#ch12-book .ch12-scene>.ch12-opened{opacity:var(--turn,0)}
+.ch12-spread{position:absolute;inset:22% 18% 12%;opacity:clamp(0,calc(var(--turn,0)*2 - .15),1);pointer-events:none}
+.ch12-book-caption{margin:.65em auto;max-width:34em;padding:.35em .85em;color:#e3c99a}
+.ch12-book-caption[hidden]{display:none}
+.ch12-leaf{position:absolute;left:50%;right:0;inset-block:0;background:linear-gradient(100deg,#a48052,#e4c996 22%,#ae8c5e);transform-origin:left;transform:rotateY(calc(var(--turn,0)*-180deg));opacity:clamp(0,calc((1 - var(--turn,0))*4),1);border-radius:0 5px 5px 0;box-shadow:3px 3px 15px #35201566}
+#ch12-book[data-open] .ch12-hotspot{pointer-events:none}
+#ch12-eileen{--forge:0}
+#ch12-eileen .ch12-sword{opacity:var(--forge);mask-image:radial-gradient(ellipse at 70% 61%,#000 calc(var(--forge)*85%),transparent calc(var(--forge)*85% + 22%))}
+#ch12-eileen[data-forged] .ch12-sword{mask-image:none;opacity:1}
+.ch12-spark{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 61%,#ffcc7060,transparent 30%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+#ch12-eileen[data-forged] .ch12-spark{animation:ch12-glow .7s ease-out both}
+@keyframes ch12-glow{0%,100%{opacity:0}30%{opacity:.8}}
+.ch12-controls{text-align:center}
+.novel-content .ch12-game .ch12-controls p{margin:.6em 0;min-height:1.6em;color:#e3c99a;text-indent:0;text-align:center;font-size:.9rem;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.ch12-leaf,.ch12-spark{display:none}.ch12-spread{transform:none}}
+
+.ch12-game{margin:1.5em 0 2em}
+.ch12-game *{box-sizing:border-box}
+.ch12-game .ch12-scene img{margin:0;border-radius:0;max-width:none}
+.ch12-game .ch12-book-caption{font-size:1rem;text-align:center;line-height:1.8}
+</style>
 </head>
 <body>
 
@@ -217,6 +245,15 @@
             <p>他翻開古書，停在其中一頁，將它轉向柴克。</p>
             <p>「血祭封印雖然強大，卻不是完全沒有破解的方法。」</p>
             <p>柴克低頭閱讀。</p>
+            <section class="ch12-game" id="ch12-book" aria-label="翻開《血祭封印》">
+            <div class="ch12-scene">
+            <img loading="lazy" src="chapter12-games/book.webp" alt="星雷微光照在黑色古書的封面上">
+            <img class="ch12-opened" loading="lazy" src="chapter12-games/book-open.webp" alt="" aria-hidden="true">
+            <div class="ch12-spread" aria-hidden="true"><div class="ch12-leaf"></div></div>
+            <button type="button" class="ch12-hotspot" aria-label="向左翻開古書"></button>
+            </div>
+            <div class="ch12-controls"><blockquote class="ch12-book-caption" aria-live="polite" hidden>千人自願獻上的生命，或可削弱封印；唯有心甘情願的神子之血，方能使其完全解除。</blockquote><p role="status">向左翻動，或點一下書封。</p><button type="button" class="ch12-action">翻開古書</button></div>
+            </section>
             <p>「『千人自願獻上的生命，或可削弱封印；唯有心甘情願的神子之血，方能使其完全解除。』」</p>
             <p>他讀完後，猛然抬頭。</p>
             <p>「等等……你的意思是……」</p>
@@ -456,6 +493,15 @@
             <p>「妳的術器名——」</p>
             <p>安娜笑了一下。</p>
             <p>「就是艾連。」</p>
+            <section class="ch12-game" id="ch12-eileen" aria-label="喚出艾連">
+            <div class="ch12-scene">
+            <img loading="lazy" src="chapter12-games/empty-hand.webp" alt="安娜和柴克坐在沉睡的瑞秋面前">
+            <img class="ch12-sword" loading="lazy" src="chapter12-games/eileen.webp" alt="" aria-hidden="true">
+            <div class="ch12-spark" aria-hidden="true"></div>
+            <button type="button" class="ch12-hotspot" aria-label="輕觸安娜的掌心"></button>
+            </div>
+            <div class="ch12-controls"><p role="status">輕觸安娜的掌心。</p><button type="button" class="ch12-action">喚出艾連</button></div>
+            </section>
             <p>嗡——！</p>
             <p>伴隨一道璀璨的金雷閃爍，那把黑金相間的細刃雙頭劍瞬間精準地憑空構建在了她的掌心之中！</p>
             <p>柴克終於明白。</p>
@@ -731,5 +777,95 @@
         </div>
     </div>
 
+<script>
+(() => {
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function move(element,property,from,to,duration,done){
+  if(reduced.matches){
+    element.style.setProperty(property,to);
+    done();
+    return;
+  }
+  const start=performance.now();
+  function step(now){
+    const p=Math.min(1,(now-start)/duration);
+    element.style.setProperty(property,from+(to-from)*(1-Math.pow(1-p,2)));
+    if(p===1)done();
+    else requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const book=document.querySelector('#ch12-book');
+const cover=book.querySelector('.ch12-hotspot');
+const bookAction=book.querySelector('.ch12-action');
+const bookStatus=book.querySelector('p');
+const bookCaption=book.querySelector('.ch12-book-caption');
+let startX,turn=0,turning=false;
+function flip(open){
+  if(turning)return;
+  turning=true;
+  bookAction.disabled=true;
+  move(book,'--turn',turn,Number(open),480,()=>{
+    turn=Number(open);
+    book.toggleAttribute('data-open',open);
+    bookCaption.hidden=!open;
+    cover.tabIndex=open?-1:0;
+    bookAction.textContent=open?'合上古書':'翻開古書';
+    bookStatus.textContent=open?'':'向左翻動，或點一下書封。';
+    bookStatus.hidden=open;
+    bookAction.disabled=false;
+    if(open&&document.activeElement===cover)bookAction.focus({preventScroll:true});
+    turning=false;
+  });
+}
+cover.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||turning)return;
+  startX=e.clientX;
+  cover.setPointerCapture(e.pointerId);
+};
+cover.onpointermove=e=>{
+  if(startX===undefined||turning)return;
+  turn=Math.max(0,Math.min(.9,(startX-e.clientX)/(cover.clientWidth*.45)));
+  book.style.setProperty('--turn',turn);
+};
+cover.onpointerup=()=>{
+  if(startX===undefined)return;
+  startX=undefined;
+  if(turn>0)flip(turn>.18);
+};
+cover.onlostpointercapture=()=>{
+  if(startX===undefined)return;
+  startX=undefined;
+  if(turn>0)flip(false);
+};
+cover.onclick=()=>{if(!book.hasAttribute('data-open'))flip(true)};
+bookAction.onclick=()=>flip(!book.hasAttribute('data-open'));
+
+const eileen=document.querySelector('#ch12-eileen');
+const hand=eileen.querySelector('.ch12-hotspot');
+const swordAction=eileen.querySelector('.ch12-action');
+const swordStatus=eileen.querySelector('p');
+let forging=false;
+function forge(){
+  if(forging)return;
+  if(eileen.hasAttribute('data-forged')){
+    eileen.removeAttribute('data-forged');
+    eileen.style.setProperty('--forge',0);
+    swordStatus.textContent='輕觸安娜的掌心。';
+    swordAction.textContent='喚出艾連';
+    return;
+  }
+  forging=true;
+  move(eileen,'--forge',0,1,1050,()=>{
+    eileen.setAttribute('data-forged','');
+    swordStatus.textContent='Eileen。金雷沿著握柄延伸，兩端的細刃一起成形。';
+    swordAction.textContent='再看一次';
+    forging=false;
+  });
+}
+hand.onclick=()=>{if(!eileen.hasAttribute('data-forged'))forge()};
+swordAction.onclick=forge;
+})();
+</script>
 </body>
 </html>
