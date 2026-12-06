@@ -81,6 +81,44 @@
             opacity: 0.75;
         }
     </style>
+<style>
+.ch11-scene{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#19191d;border:1px solid #6e5c43;border-radius:5px;--charge:0}
+.ch11-scene img,.ch11-scene .ch11-light,.ch11-scene .ch11-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ch11-scene img{object-fit:cover;display:block}
+.ch11-base{transform:scale(calc(1 + var(--charge)*.045));transform-origin:53% 55%}
+#ch11-shield .ch11-charged{opacity:var(--charge);mask-image:radial-gradient(ellipse at 69% 46%,#000 calc(var(--charge)*70%),transparent calc(var(--charge)*70% + 25%))}
+#ch11-shield[data-phase=impact] .ch11-charged{mask-image:none}
+.ch11-follow,.ch11-strike{opacity:0}
+#ch11-rescue[data-phase=strike] .ch11-strike{opacity:1;animation:ch11-strike-arrival .28s ease-out both}
+@keyframes ch11-strike-arrival{0%{opacity:.24}42%,100%{opacity:1}}
+.ch11-game[data-phase=anna] .ch11-follow{opacity:1;animation:ch11-cut .33s ease-out both}
+.ch11-light{mix-blend-mode:screen;opacity:0}
+#ch11-shield .ch11-light{background:radial-gradient(ellipse at 65% 54%,#8cfad854,transparent 42%);opacity:calc(var(--charge)*.6)}
+#ch11-shield[data-phase=anna] .ch11-light{opacity:0}
+#ch11-shield[data-phase=impact] .ch11-base{animation:ch11-impact .28s ease-out both}
+@keyframes ch11-impact{0%{transform:scale(1.045)}34%{transform:scale(1.05) translate(-.45%,.25%)}100%{transform:scale(1.045)}}
+#ch11-rescue .ch11-light{background:radial-gradient(ellipse at 49% 85%,#bd8bf377,transparent 47%);opacity:var(--charge)}
+#ch11-rescue[data-phase=gone] .ch11-light{animation:ch11-purple-cut .9s ease-out both}
+#ch11-rescue[data-phase=gone] .ch11-strike{animation:ch11-strike-departure .7s ease-out both}
+@keyframes ch11-strike-departure{from{opacity:1}to{opacity:0}}
+.ch11-veil{opacity:0;background:radial-gradient(ellipse at 46% 70%,#101019,transparent 76%);filter:blur(10px)}
+.ch11-game[data-phase=gone] .ch11-veil{animation:ch11-fog .9s ease-out both}
+.ch11-game[data-phase=gone] .ch11-follow{opacity:1;transition:opacity .48s .21s}
+@keyframes ch11-cut{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes ch11-purple-cut{from{opacity:.55}to{opacity:0}}
+@keyframes ch11-fog{0%,100%{opacity:0}40%{opacity:.85}}
+.ch11-game button{font:inherit;border:1px solid #826c4a;border-radius:4px;background:#221c18;color:#f1d59c;padding:8px 20px;min-height:44px;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ch11-game button:focus-visible{outline:2px solid #ffe4ae;outline-offset:3px}
+.ch11-game .ch11-hotspot{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;outline-offset:-4px;touch-action:pan-y}
+#ch11-shield[data-phase=anna] .ch11-hotspot,#ch11-rescue[data-phase=gone] .ch11-hotspot{pointer-events:none}
+.ch11-controls{text-align:center}
+.novel-content .ch11-game .ch11-controls p{margin:.65em 0;min-height:1.6em;color:#e4cc9e;text-indent:0;font-size:.9rem;line-height:1.6;text-align:center}
+@media(prefers-reduced-motion:reduce){.ch11-scene *,[data-phase] .ch11-scene *{animation:none!important;transition:none!important}.ch11-base{transform:none}}
+
+.ch11-game{margin:1.6em 0 2em}
+.ch11-game *{box-sizing:border-box}
+.ch11-game .ch11-scene img{margin:0;border-radius:0}
+</style>
 </head>
 <body>
 
@@ -202,6 +240,16 @@
             <p>第一頭惡魔迎面撲來。</p>
             <p>克里斯側身閃過，綠色短刃順勢劃出，光粒在空中四散。</p>
             <p>第二頭從側面撞來。</p>
+            <section class="ch11-game" id="ch11-shield" aria-label="待在我後面">
+            <div class="ch11-scene">
+            <img class="ch11-base" loading="lazy" src="chapter11-games/before-shield.webp" alt="柴克在克里斯身後，面前是廢棄教堂的中央走道">
+            <img class="ch11-base ch11-charged" loading="lazy" src="chapter11-games/shield.webp" alt="" aria-hidden="true">
+            <img class="ch11-follow" loading="lazy" src="chapter11-games/anna.webp" alt="" aria-hidden="true">
+            <div class="ch11-light" aria-hidden="true"></div>
+            <button type="button" class="ch11-hotspot" aria-label="按住護盾"></button>
+            </div>
+            <div class="ch11-controls"><p role="status">按住約一秒半，撐開護盾。</p><button type="button" class="ch11-action">按住護盾</button></div>
+            </section>
             <p>護盾瞬間展開。</p>
             <p>砰！</p>
             <p>克里斯被撞得後退半步。</p>
@@ -391,6 +439,17 @@
             <p>傑西抓緊他。</p>
             <p>紫色雷光從兩人腳下亮起。</p>
             <p>「我們一起回去。」</p>
+            <section class="ch11-game" id="ch11-rescue" aria-label="我們一起回去">
+            <div class="ch11-scene">
+            <img class="ch11-base" loading="lazy" src="chapter11-games/rescue.webp" alt="教堂前庭，黑霧圍住穿芥末黃衣的亞當，傑西抓著他的手臂">
+            <img class="ch11-base ch11-strike" loading="lazy" src="chapter11-games/rescue-strike.webp" alt="" aria-hidden="true">
+            <img class="ch11-follow" loading="lazy" src="chapter11-games/courtyard.webp" alt="" aria-hidden="true">
+            <div class="ch11-veil" aria-hidden="true"></div>
+            <div class="ch11-light" aria-hidden="true"></div>
+            <button type="button" class="ch11-hotspot" aria-label="握緊亞當"></button>
+            </div>
+            <div class="ch11-controls"><p role="status">按住約一秒半，握緊亞當。</p><button type="button" class="ch11-action">握緊</button></div>
+            </section>
             <p>轟！</p>
             <p>最後一道紫雷落下。</p>
             <p>兩人的身影消失。</p>
@@ -581,5 +640,84 @@
         </div>
     </div>
 
+<script>
+(() => {
+function bindScene(section, ending, readyText, initialLabel, endingText){
+  const scene=section.querySelector('.ch11-scene');
+  const hotspot=section.querySelector('.ch11-hotspot');
+  const action=section.querySelector('.ch11-action');
+  const status=section.querySelector('[role=status]');
+  let frame=0;
+  let completed=false;
+  function start(){
+    if(frame||completed)return;
+    const started=performance.now();
+    function advance(now){
+      const progress=Math.min(1,(now-started)/1450);
+      scene.style.setProperty('--charge',progress);
+      if(progress<1){
+        frame=requestAnimationFrame(advance);
+        return;
+      }
+      frame=0;
+      completed=true;
+      hotspot.tabIndex=-1;
+      function reveal(){
+        section.dataset.phase=ending;
+        status.textContent=endingText;
+        action.textContent='再玩一次';
+        action.disabled=false;
+      }
+      if(ending==='anna'){
+        section.dataset.phase='impact';
+        status.textContent='護盾被撞得一震。';
+        action.disabled=true;
+        setTimeout(reveal,280);
+      }else{
+        section.dataset.phase='strike';
+        status.textContent='紫雷從上方落下，罩住傑西和亞當。';
+        action.disabled=true;
+        setTimeout(reveal,520);
+      }
+    }
+    frame=requestAnimationFrame(advance);
+  }
+  function release(){
+    if(!frame)return;
+    cancelAnimationFrame(frame);
+    frame=0;
+    scene.style.setProperty('--charge',0);
+  }
+  function reset(){
+    completed=false;
+    delete section.dataset.phase;
+    scene.style.setProperty('--charge',0);
+    hotspot.tabIndex=0;
+    status.textContent=readyText;
+    action.textContent=initialLabel;
+  }
+  for(const button of [hotspot,action]){
+    let replayOnClick=false;
+    button.onpointerdown=event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      replayOnClick=completed;
+      if(completed)return;
+      button.setPointerCapture(event.pointerId);
+      start();
+    };
+    button.onpointerup=release;
+    button.onpointercancel=release;
+    button.onlostpointercapture=release;
+    button.oncontextmenu=event=>event.preventDefault();
+    button.onclick=event=>{
+      if(completed&&button===action&&!action.disabled&&(event.detail===0||replayOnClick))reset();
+      else if(!completed&&event.detail===0)start();
+    };
+  }
+}
+bindScene(document.querySelector('#ch11-shield'),'anna','按住約一秒半，撐開護盾。','按住護盾','金雷從側邊掠過。安娜落在兩人身前。「快出去！」');
+bindScene(document.querySelector('#ch11-rescue'),'gone','按住約一秒半，握緊亞當。','握緊','紫雷落下。傑西和亞當一起消失在黑霧裡。');
+})();
+</script>
 </body>
 </html>
