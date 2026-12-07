@@ -81,6 +81,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter13-games/game.css">
+    <script src="chapter13-games/bow.js" defer></script>
 </head>
 <body>
 
@@ -296,6 +298,11 @@
             <p>他抬起手指。</p>
             <p>啪。</p>
             <p>像按下某個不存在的按鍵。</p>
+<section class="ch13-game" id="domain" aria-labelledby="ch13-domain-title">
+<h4 id="ch13-domain-title">展開領域</h4>
+<div class="scene"><img loading="lazy" decoding="async" src="chapter13-games/hall.webp" alt="克里斯蹲在破損的黑金會堂"><img loading="lazy" decoding="async" class="domain-on" src="chapter13-games/domain.webp" alt="" aria-hidden="true"><button type="button" class="hotspot" aria-label="展開領域"></button></div>
+<div class="controls"><p id="domain-status" role="status">輕點克里斯的手，展開領域。</p><button id="domain-toggle" type="button">啟動領域</button></div>
+</section>
             <p>整個世界彷彿安靜了一瞬。</p>
             <p>接著——</p>
             <p>嗡！</p>
@@ -409,6 +416,15 @@
             <p>一頭惡魔正從二樓殘破的平台躍下。</p>
             <p>目標——</p>
             <p>安娜！</p>
+<section class="ch13-game" id="arrow" aria-labelledby="ch13-arrow-title">
+<h4 id="ch13-arrow-title">第一支綠箭</h4>
+<div class="scene">
+<img loading="lazy" decoding="async" src="chapter13-games/aim.webp" alt="柴克拿著訓練長弓，安娜站在會堂的中央走道">
+<canvas id="bow" width="1000" height="563" tabindex="-1" aria-label="綠箭瞄準區" aria-describedby="guide"></canvas>
+<div id="bow-ready"><button type="button" id="start">搭箭</button></div>
+</div>
+<div class="controls"><p id="arrow-status" role="status">二樓有動靜。幫安娜看著死角。</p><p id="guide">在畫面上按住往左拉弓，上下移動瞄準，鬆手放箭。鍵盤可用方向鍵瞄準，按住空白鍵拉弓。</p><button type="button" id="again" hidden>再試一箭</button></div>
+</section>
             <p>柴克鬆開弓弦。</p>
             <p>咻——！</p>
             <p>綠色箭矢穿過戰場。</p>
