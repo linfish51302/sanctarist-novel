@@ -1,0 +1,43 @@
+.ch14-game,.ch14-game *{box-sizing:border-box}
+.ch14-game{--gold:#e7cb90;--muted:#c6b69e;--edge:#705835;margin:clamp(26px,6vw,44px) 0;text-align:center;color:#f2e5d0}
+.ch14-game h4{font:inherit;letter-spacing:.12em;margin:0 0 .65em;color:var(--gold)}
+.ch14-game[hidden]{display:none}
+.ch14-game .scene{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#231a14;border:1px solid var(--edge);border-radius:8px;box-shadow:0 14px 36px #0006}
+.ch14-game .art,.ch14-game .sketch,.ch14-game .fall-light,.ch14-game .landing,.ch14-game .wall-portal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ch14-game .art{object-fit:cover;transition:transform 900ms cubic-bezier(.2,.7,.25,1),filter 700ms}
+.ch14-game button{font:inherit;min-height:44px;padding:7px 17px;cursor:pointer;color:var(--gold);border:1px solid var(--edge);border-radius:5px;background:#251c13}
+.ch14-game button:focus-visible{outline:2px solid #ffdfa0;outline-offset:3px}
+.ch14-game .controls{text-align:center;padding:4px 0 0}
+.ch14-game .status{margin:.58rem 0 .68rem}
+.ch14-game small{display:block;margin-top:.5rem;color:var(--muted);font-size:.875rem}
+.ch14-game .hotspot{position:absolute;inset:0;border:0;background:transparent}
+.ch14-game .hotspot:focus-visible{outline-offset:-4px}
+.ch14-game#manuscript .art{transform-origin:70% 69%}
+.ch14-game#manuscript[data-state="1"] .art{transform:scale(1.85)}
+.ch14-game .sketch{display:grid;place-items:center;opacity:0;transform:perspective(1000px) rotateY(-12deg);transform-origin:left;transition:opacity .45s,transform .65s;background:radial-gradient(ellipse,#3e2b1b,#18110e)}
+.ch14-game .sketch img{display:block;width:100%;height:100%;object-fit:cover}
+.ch14-game#manuscript[data-state="2"] .sketch{opacity:1;transform:none}
+.ch14-game#fall .advance{touch-action:none;user-select:none}
+.ch14-game#fall .art{transform:scale(1.02);transform-origin:54% 76%}
+.ch14-game#fall[data-state="holding"] .art{transform:scale(1.31);transition:transform 2s cubic-bezier(.38,.12,.7,.92), filter 300ms;filter:brightness(.87) saturate(.9)}
+.ch14-game .fall-light{opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 70%,transparent 39%,#72f69d33 56%,transparent 62%);mix-blend-mode:screen}
+.ch14-game#fall[data-state="holding"] .fall-light{opacity:1;animation:ch14-shield 1.8s ease-in both}
+.ch14-game .landing{opacity:0;background:radial-gradient(ellipse at 52% 94%,#b9facc55,transparent 70%)}
+.ch14-game#fall[data-state="landed"] .landing{animation:ch14-land .75s ease-out both}
+.ch14-game#fall[data-state="landed"] .art{transform:scale(1.12);filter:brightness(.65)}
+@keyframes ch14-shield{from{transform:scale(.65);opacity:0}to{transform:scale(1.25);opacity:1}}
+@keyframes ch14-land{0%,100%{opacity:0}22%{opacity:1}}
+.ch14-game .scene-effects,.ch14-game .wall-hands,.ch14-game .wall-lit,.ch14-game .wall-wide,.ch14-game .wall-portal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ch14-game .wall-hands{background:url(wall-hands.webp) 0 0 / 200% 200% no-repeat}
+.ch14-game#wall[data-state="1"] .wall-hands{background-position:100% 0}
+.ch14-game#wall[data-state="2"] .wall-hands{background-position:0 100%}
+.ch14-game#wall[data-state="3"] .wall-hands,.ch14-game#wall[data-state="4"] .wall-hands{background-position:100% 100%}
+.ch14-game .wall-lit,.ch14-game .wall-wide{display:block;object-fit:cover;opacity:0}
+.ch14-game#wall[data-state="3"] .wall-lit,.ch14-game#wall[data-state="4"] .wall-lit{opacity:1;transition:opacity 1.05s ease-out .16s}
+.ch14-game#wall[data-state="4"] .wall-wide,.ch14-game#wall[data-state="5"] .wall-wide{opacity:1}
+.ch14-game .wall-portal{opacity:0;background:radial-gradient(ellipse at 78% 49%,#fff6d7,#e9b961 31%,#986739 63%,#18100b);transform:scale(.4);transform-origin:78% 49%}
+.ch14-game#wall[data-state="5"] .wall-portal{opacity:.94;transform:scale(1.45);transition:opacity 1.5s,transform 1.5s}
+.novel-content .ch14-game .status{margin:.58rem 0 .68rem;text-indent:0;text-align:center;font-size:.95rem;line-height:1.65}
+.ch14-game button{line-height:1.45;font-size:.95rem}
+.ch14-game .scene img,.ch14-game .scene canvas{max-width:none;max-height:none}
+@media(prefers-reduced-motion:reduce){.ch14-game *{animation:none!important;transition:none!important}}

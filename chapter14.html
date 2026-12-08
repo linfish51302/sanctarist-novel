@@ -81,6 +81,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter14-games/game.css">
+    <script src="chapter14-games/game.js" defer></script>
 </head>
 <body>
 
@@ -136,11 +138,6 @@
             <p>「初代雷翼的術器。」</p>
             <p>房間頓時安靜下來。</p>
             <p>「根據傳說，那是拉比親自交給初代雷翼的武器。」</p>
-              <!-- 🌟 放置於指定位置的章節插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter14-1.png" alt="第十四章插圖">
-                <div class="illustration-caption">✦ CHAPTER XIV ARTWORK ✦</div>
-            </div>
             <p>柴克看著手稿。</p>
             <p>不知從什麼時候開始，每次聽見「雷翼」這兩個字，他的心情都會跟著沉重幾分。</p>
             <p>「所以，你現在拿這個給我看……」</p>
@@ -178,6 +175,25 @@
             <p>「你最近應該慢慢習慣了。」</p>
             <p>柴克無奈地看她一眼。</p>
             <p>傑西將手稿推向三人。</p>
+            <section class="ch14-game" hidden id="manuscript" aria-labelledby="manuscript-title" data-state="0">
+              <h4 id="manuscript-title">傑西的手稿</h4>
+              <div class="scene">
+                <img class="art" src="chapter14-games/chapter14-1.webp" loading="lazy" decoding="async" alt="三兄妹圍在桌前，柴克手中拿著畫有長劍的泛黃手稿">
+                <div class="sketch" aria-hidden="true"><img src="chapter14-games/sanctuary-notes.webp" loading="lazy" decoding="async" alt="泛黃手稿上密密寫著行間批註，圍繞一幅寇德薩拉的建築草圖"></div>
+                <button type="button" class="hotspot" aria-label="翻看傑西的手稿"></button>
+              </div>
+              <div class="controls">
+                <p class="status" aria-live="polite">傑西把泛黃的手稿推向三兄妹。</p>
+                <button type="button" class="advance">✦ 翻看手稿</button>
+              </div>
+            </section>
+            <noscript>
+              <!-- 🌟 放置於指定位置的章節插圖 -->
+            <div class="chapter-illustration">
+                <img src="chapter14-1.png" alt="第十四章插圖">
+                <div class="illustration-caption">✦ CHAPTER XIV ARTWORK ✦</div>
+            </div>
+            </noscript>
             <p>「關於寇德薩拉的紀錄非常有限。有人說它是一座聖殿，也有人認為它根本不屬於我們所在的世界。」</p>
             <p>他指向其中一行古老文字。</p>
             <p>「但有一件事，幾乎所有記載都一致。」</p>
@@ -393,13 +409,29 @@
             <p>柴克立刻抓住他。</p>
             <p>另一側，安娜也緊緊握住克里斯的手腕。</p>
             <p>翡翠色程式碼迅速沿著三人的手臂擴散。</p>
+            <p>「不要放開！」</p>
+            <p>克里斯大喊。</p>
+            <section class="ch14-game" hidden id="fall" aria-labelledby="fall-title" data-state="ready">
+              <h4 id="fall-title">不要放開！</h4>
+              <div class="scene">
+                <img class="art" src="chapter14-games/chapter14-2.webp" loading="lazy" decoding="async" alt="三兄妹握住彼此的手，在耶路撒冷上空墜落">
+                <div class="fall-light" aria-hidden="true"></div>
+                <canvas class="scene-effects" id="fall-data" width="960" height="540" aria-hidden="true"></canvas>
+                <div class="landing" aria-hidden="true"></div>
+              </div>
+              <div class="controls">
+                <p class="status" aria-live="polite">狂風裡，克里斯伸出了手。</p>
+                <button type="button" class="advance" aria-describedby="hold-tip">✦ 抓住克里斯</button>
+                <small id="hold-tip">按住直到落地。也可用鍵盤啟動。</small>
+              </div>
+            </section>
+            <noscript>
             <!-- 🌟 放置於指定位置的章節插圖 -->
             <div class="chapter-illustration">
                 <img src="chapter14-2.png" alt="第十四章插圖">
                 <div class="illustration-caption">✦ CHAPTER XIV ARTWORK ✦</div>
             </div>
-            <p>「不要放開！」</p>
-            <p>克里斯大喊。</p>
+            </noscript>
             <p>大量數據在他們周圍交織，形成一道半透明的屏障。</p>
             <p>下一秒——</p>
             <p>砰！</p>
@@ -535,11 +567,6 @@
             <p>柴克重新面向石牆。</p>
             <p>三隻手，緊緊疊在一起。</p>
 
-            <!-- 🌟 放置於指定位置的章節插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter14-3.png" alt="第十四章插圖">
-                <div class="illustration-caption">✦ CHAPTER XIV ARTWORK ✦</div>
-            </div>
 
             <p>這一次，他沒有再想自己是不是合格的雷翼。</p>
             <p>也沒有想自己究竟能不能成為所有人期待的那個人。</p>
@@ -547,6 +574,19 @@
             <p>克里斯在這裡。</p>
             <p>安娜也在。</p>
             <p>而他不是一個人。</p>
+            <section class="ch14-game" hidden id="wall" aria-labelledby="wall-title" data-state="0">
+              <h4 id="wall-title">三隻手，推開聖域</h4>
+              <div class="scene">
+                <div class="wall-hands" role="img" aria-label="耶路撒冷風化的石牆，還沒有人碰觸"></div>
+                <img class="wall-lit" src="chapter14-games/wall-lit.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <img class="wall-wide" src="chapter14-games/chapter14-3.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+                <div class="wall-portal" aria-hidden="true"></div>
+              </div>
+              <div class="controls">
+                <p class="status" aria-live="polite">「你還是我弟弟。」克里斯說。</p>
+                <button type="button" class="advance">✦ 柴克貼上右手</button>
+              </div>
+            </section>
             <p>柴克閉上眼睛。</p>
             <p>「寇德薩拉。」</p>
             <p>轟——！</p>
@@ -558,6 +598,13 @@
             <p>「不要放手！」</p>
             <p>三人的手握得更緊。</p>
             <p>下一秒，一股難以抗拒的力量從石牆另一端傳來。</p>
+            <noscript>
+            <!-- 🌟 放置於指定位置的章節插圖 -->
+            <div class="chapter-illustration">
+                <img src="chapter14-3.png" alt="第十四章插圖">
+                <div class="illustration-caption">✦ CHAPTER XIV ARTWORK ✦</div>
+            </div>
+            </noscript>
             <p>金光吞沒了視野。</p>
             <p>三兄妹的身影，同時消失。</p>
             <p>石牆上的光芒逐漸消退。</p>
