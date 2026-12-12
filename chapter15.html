@@ -81,6 +81,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter15-games/game.css">
+    <script src="chapter15-games/game.js" defer></script>
 </head>
 <body>
 
@@ -128,6 +130,27 @@
             <p>他抬頭望向前方的通道。</p>
             <p>「沿著這裡直走，應該就能抵達。」</p>
             <p>三人沒有再耽擱，離開石室，踏入一條筆直而寬敞的長廊。</p>
+            <details class="ch15-reading" id="explore-choice" hidden>
+              <summary>✦ 探索寇德薩拉</summary>
+<section class="ch15-game" id="exploration" aria-labelledby="exploration-title">
+    <h2 id="exploration-title">探索寇德薩拉</h2>
+    <div class="stage" id="walk-stage" data-view="hall">
+      <div class="plate hall" role="img" aria-label="刻著雷火圖案的白色石柱，金色星圖映在長廊穹頂"></div>
+      <div class="plate crystal" role="img" aria-label="石台上方浮著透明晶石，裡面有一簇白焰" hidden></div>
+      <button data-walk="stars" class="point stars" aria-label="仰望穹頂的星圖"><span>✦</span></button>
+      <button data-walk="columns" class="point columns" aria-label="查看柱上的雷電與烈焰"><span>✦</span></button>
+      <button data-walk="crystal" class="point chamber" aria-label="走進祭壇側室"><span>✦</span></button>
+      <button data-walk="white-fire" class="point white-fire" aria-label="凝視浮在空中的白焰晶石" hidden><span>✦</span></button>
+    </div>
+    <p id="walk-caption" class="caption" role="status">白金與青玉鋪在腳下。沿著長廊走，或停下看看。</p>
+    <div class="actions">
+      <button id="walk-back" data-walk="hall" hidden>回到長廊</button>
+      <button id="walk-action" data-walk="crystal">走進祭壇側室</button>
+    <button id="leave-explore" type="button">接著讀小說</button>
+    </div>
+  </section>
+            </details>
+            <span id="explore-resume" tabindex="-1"></span>
             <p>廊道兩側排列著高大的石柱，每一根都雕刻著不同的圖案。有翻騰的雷電、燃燒的烈焰，也有遼闊的星辰。石柱上方，細密的金線交織成一片星圖，在穹頂微光的映照下，隨著三人的腳步變換著光澤。</p>
             <p>途中，他們經過一間形似祭壇的石室。</p>
             <p>一塊透明晶石靜靜懸浮在房間中央，沒有任何支撐。晶石內部封存著一簇白色光焰，正緩緩旋轉，偶爾向外迸出細小的光點。</p>
@@ -208,7 +231,7 @@
             <p>柴克正仰著頭，望著石門上的文字。</p>
               <!-- 🌟 放置於指定位置的章節插圖 -->
             <div class="chapter-illustration">
-                <img src="chapter15-1(2).png" alt="第十五章插圖">
+                <img src="chapter15-games/arrival-enclosed.webp" alt="第十五章插圖">
                 <div class="illustration-caption">✦ CHAPTER XV ARTWORK ✦</div>
             </div>
             <p>「『封印之門……將為爾等開啟。』」</p>
@@ -322,6 +345,56 @@
             <p>柴克連忙跳上中央石台。</p>
             <p>不過短短數秒，冰冷的水便漫過三人的腳踝。</p>
             <p>「找出口！」克里斯立刻喊道。</p>
+            <div class="ch15-reading" id="trial-choice" hidden>
+              <button type="button" id="enter-trial" aria-controls="trial">跟他們一起找出口</button>
+              <button type="button" id="read-trial" aria-controls="trial-prose after-trial">繼續閱讀</button>
+            </div>
+<section class="ch15-game" id="trial" hidden aria-labelledby="trial-title">
+    <h2 id="trial-title">第一道試煉</h2>
+    <div class="stage" id="trial-stage" data-phase="dry">
+      <div class="plate room" role="img" aria-label="白色石室裡有一座圓形石台與立在台上的主火炬"></div>
+      <div class="plate water-low" aria-hidden="true"></div>
+      <div class="plate water-high" aria-hidden="true"></div>
+      <img class="plate flood" src="chapter15-games/flood.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      <div class="plate gold" aria-hidden="true"></div>
+      <img class="plate exit" src="chapter15-games/exit.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      <div class="ignition" aria-hidden="true"></div>
+      <div class="outflow" aria-hidden="true"></div>
+      <div class="plate column-out" aria-hidden="true"></div>
+      <div class="plate column-flush" aria-hidden="true"></div>
+      <button data-room="torches" class="point torches" aria-label="查看牆炬"><span>✦</span></button>
+      <button data-room="door" class="point door" aria-label="查看封印石門"><span>✦</span></button>
+      <button data-room="pillar" class="point pillar" aria-label="查看石柱與牆面"><span>✦</span></button>
+      <button data-room="dais" class="point dais" aria-label="查看中央石台"><span>✦</span></button>
+      <button data-room="slab" class="point slab" aria-label="按下突起的石板" hidden><span>✦</span></button>
+    </div>
+    <div id="room-info">
+      <div id="torches-readout" class="torch-row" hidden>
+        <div class="torch-track" aria-hidden="true"></div>
+        <span id="torch-caption"></span>
+      </div>
+      <p id="room-caption" class="caption" role="status">牆縫正在湧水。你能在哪裡找到出路？</p>
+      <blockquote id="clue" hidden>等待到底者，將看見出路。</blockquote>
+      <div class="actions" id="search-controls">
+        <button data-room="door">查看石門</button><button data-room="pillar">查看石柱</button><button id="inspect-dais" data-room="dais">查看石台</button><button data-room="torches">查看牆炬</button>
+      </div>
+      <div class="actions">
+        <button id="push-column" data-room="push-column" hidden>把石柱推回去</button>
+        <button id="back-to-room" data-room="back-to-room" hidden>回到石室</button>
+        <button id="stay" data-room="stay" hidden>握住安娜的手</button>
+        <button id="hint" data-room="hint">向安娜問線索</button>
+        <button id="reset" data-room="reset" hidden>重玩試煉</button>
+      </div>
+    </div>
+  <div class="actions trial-reading-actions">
+      <button type="button" id="finish-trial" hidden>接著讀小說</button>
+      <button type="button" id="switch-to-prose">改讀小說</button>
+    </div>
+  </section>
+            <div id="trial-recap" class="ch15-reading" hidden>
+              <button type="button" id="show-trial-prose" aria-expanded="false" aria-controls="trial-prose">回看火炬之房原文</button>
+            </div>
+            <div id="trial-prose" tabindex="-1">
             <p>安娜衝向前方的白色石門，試圖尋找開啟的方法；克里斯則重新檢查周圍的牆面。</p>
             <p>柴克忽然想起來時的通道。</p>
             <p>「原路！」</p>
@@ -552,6 +625,8 @@
             <p>下一秒，強大的水流猛然朝出口傾瀉而去！</p>
             <p>三人根本來不及反應，便被洶湧的水勢一同捲向前方。</p>
             <p>柴克只覺得身體突然失去控制，眼前的金光與水流混成一片。</p>
+            </div>
+            <div id="after-trial" tabindex="-1">
             <p>隨後——</p>
             <p>砰！</p>
             <p>他重重摔在另一側的石地上。</p>
@@ -612,6 +687,7 @@
             <p>三人的身影逐漸消失在通道深處。</p>
             <p>而在他們身後，那扇沉重的白色石門，依然靜靜矗立著。</p>
             <p>彷彿什麼都不曾發生。</p>
+        </div>
         </div>
 
         <!-- 底部返回導覽 -->
