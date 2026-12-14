@@ -80,6 +80,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter17-games/game.css">
+    <script src="chapter17-games/game.js" defer></script>
 </head>
 <body>
 
@@ -195,6 +197,27 @@
             <p>扶手上的刮痕。</p>
             <p>牆面曾經被安娜畫花、後來又重新粉刷過的位置。</p>
             <p>甚至連木板被踩踏時發出的聲音，都與他的記憶一模一樣。</p>
+
+            <div class="ch17-game" role="group" aria-label="探索二樓">
+                <div id="ch17-hall" class="frame">
+                  <img class="art" src="chapter17-games/hall.webp" alt="柴克家二樓，木製扶手、三扇房門和盡頭那扇漆黑的窗" width="1440" height="810">
+                  <div id="ch17-doors">
+                    <button class="hotspot" data-door="0" aria-label="推開第一扇門" aria-pressed="false">✦</button>
+                    <button class="hotspot" data-door="1" aria-label="推開第二扇門" aria-pressed="false">✦</button>
+                    <button class="hotspot" data-door="2" aria-label="推開第三扇門" aria-pressed="false">✦</button>
+                  </div>
+                  <div id="ch17-room" hidden>
+                    <img class="art" id="ch17-inside" src="chapter17-games/wall.webp" alt="">
+                  </div>
+                  <div id="ch17-window-glow" aria-hidden="true" hidden></div>
+                </div>
+                <div class="controls">
+                  <span id="ch17-hall-note" role="status">✦ 試著推開走廊上的門</span>
+                  <button id="ch17-back" type="button" hidden>回到走廊</button>
+                  <button id="ch17-reset" type="button" hidden>再探索一次</button>
+                </div>
+            </div>
+
             <p>他推開走廊上的第一扇門。</p>
             <p>門後是一堵牆。</p>
             <p>第二扇。</p>
@@ -405,10 +428,15 @@
             <p>這是《雷之演算法》第一次出現的時刻。</p>
             <p>也是他得知自己成為元素使的那一天。</p>
 
-            <!-- 🌟 第一張插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter17-1.png" alt="第十七章插圖一">
-                <div class="illustration-caption">✦ CHAPTER XVII ARTWORK I ✦</div>
+            <div class="ch17-game" role="group" aria-label="掌中的城市">
+                <div id="ch17-city" class="frame" role="img" aria-label="年少的克里斯捧著掌中的微光">
+                  <img class="art" src="chapter17-games/city-1.webp" alt="" width="960" height="540">
+                  <img class="art" src="chapter17-games/city-2.webp" alt="" width="960" height="540" hidden>
+                  <img class="art" src="chapter17-games/city-3.webp" alt="" width="960" height="540" hidden>
+                  <img class="art" src="chapter17-games/city-4.webp" alt="" width="960" height="540" hidden>
+                  <img class="art" src="chapter17-games/city-complete.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls"><button id="ch17-build" type="button">✦ 看向他的掌心</button><span id="ch17-city-note" role="status"></span></div>
             </div>
 
             <p>多年後再次看見，克里斯仍不禁紅了眼眶。</p>
@@ -497,6 +525,20 @@
             <p>「不准趁我不在的時候把結局劇透喔！」</p>
             <p>「那你要快一點！」布萊恩笑著回答。</p>
             <p>喬治走進廚房，拿起話筒。</p>
+
+            <div class="ch17-game" role="group" aria-label="米勒家的電話">
+                <div id="ch17-phone" class="frame">
+                  <img class="art" src="chapter17-games/phone.webp" alt="暖色燈光下，米勒家廚房檯面上的有線電話" width="1440" height="810">
+                  <img class="art" id="ch17-offhook" src="chapter17-games/phone-offhook.webp" alt="" hidden>
+                  <div id="ch17-subtitle" role="status" hidden></div>
+                </div>
+                <audio id="ch17-call-audio" src="chapter17-games/phone-en.mp3" preload="auto"></audio>
+                <div class="controls">
+                  <button id="ch17-answer" type="button">✦ 接起話筒</button>
+                  <button id="ch17-sound" type="button" aria-pressed="true">音效開啟</button>
+                </div>
+            </div>
+
             <p>「喂？喬治・米勒。」</p>
             <p>電話另一端傳來微弱的人聲。</p>
             <p>「喬……你……快……」</p>
