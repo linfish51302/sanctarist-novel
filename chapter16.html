@@ -81,6 +81,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter16-games/game.css">
+    <script src="chapter16-games/game.js" defer></script>
 </head>
 <body>
 
@@ -432,6 +434,19 @@
             <p>「迦勒！」</p>
             <p>她伸出手，想要將男孩拉開。</p>
             <p>然而，手掌竟直接穿過了他的身體。</p>
+
+            <div class="ch16-game" aria-label="安娜伸手">
+                <div class="frame reach-frame" role="img" aria-label="安娜的指尖穿過迦勒的牛仔袖，袖子沒有被拉動">
+                  <img src="chapter16-games/reach-3.webp" alt="" width="960" height="540">
+                  <img src="chapter16-games/reach-empty.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter16-games/reach-4.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch16-reach" type="button">✦ 伸手</button>
+                  <span id="ch16-reach-note" role="status"></span>
+                </div>
+            </div>
+
             <p>安娜整個人僵住。</p>
             <p>「什麼——」</p>
             <p>克里斯立刻追上來，一把拉住她。</p>
@@ -493,6 +508,20 @@
             <p>「快！」</p>
             <p>安娜沒有再猶豫，立刻朝白光衝去。</p>
             <p>克里斯一邊維持護盾，一邊向後撤退。</p>
+
+            <div class="ch16-game" aria-label="克里斯撐盾">
+                <div class="frame shield-frame" role="img" aria-label="克里斯撐起護盾保護安娜">
+                  <img src="chapter16-games/shield-1.webp" alt="" width="960" height="540">
+                  <img src="chapter16-games/shield-2.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter16-games/shield-3.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter16-games/shield-4.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch16-shield" type="button">✦ 按住，撐一下</button>
+                  <span id="ch16-shield-note" role="status">也可以輕點一次播放</span>
+                </div>
+            </div>
+
             <p>轟！</p>
             <p>又一根鋼柱從高處墜落。</p>
             <p>護盾表面瞬間出現數道裂紋。</p>
@@ -538,6 +567,20 @@
             <p>牆上的時鐘停在凌晨三點。</p>
             <p>窗外沒有街燈，也看不見任何建築。</p>
             <p>所有窗戶都被一片深不見底的黑暗覆蓋，彷彿整棟房子被孤立在世界之外。</p>
+
+            <div class="ch16-game" aria-label="凌晨三點的家">
+                <div class="frame home-frame">
+                  <img src="chapter16-games/home.webp" alt="燈還亮著的舊客廳，牆上掛著家人照片和時鐘，紅色書包靠在茶几旁" width="1440" height="810">
+                  <button class="hotspot" data-item="bag" type="button" aria-label="看看紅書包" aria-pressed="false">✦</button>
+                  <button class="hotspot" data-item="photos" type="button" aria-label="看看牆上照片" aria-pressed="false">✦</button>
+                  <button class="hotspot" data-item="clock" type="button" aria-label="看看時鐘" aria-pressed="false">✦</button>
+                </div>
+                <div class="controls home-controls">
+                  <span id="ch16-home-note" role="status">✦ 再看一眼這間屋子</span>
+                  <button id="ch16-home-reset" type="button" hidden>回到客廳</button>
+                </div>
+            </div>
+
             <p>柴克皺起眉頭。</p>
             <p>「這到底是誰的記憶……」</p>
             <p>就在這時，走廊深處出現了一道身影。</p>

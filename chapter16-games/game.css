@@ -1,0 +1,35 @@
+.ch16-game {
+  --gold: #e4c88e;
+  --muted: #b3a99a;
+  --rule: #514631;
+  margin: clamp(1.25rem, 4vw, 2rem) 0;
+  max-width: 100%;
+  text-align: center;
+}
+.ch16-game *, .ch16-game *::before, .ch16-game *::after { box-sizing: border-box; }
+.ch16-game [hidden] { display: none !important; }
+.ch16-game .frame { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16/9; border: 1px solid var(--rule); border-radius: .45rem; background: #161712; }
+.ch16-game .frame img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.ch16-game .controls { min-height: 4rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem 1rem; padding-block: .6rem; text-align: center; }
+.ch16-game .controls span, .ch16-game .controls p { color: var(--muted); line-height: 1.5; margin: 0; }
+.ch16-game #ch16-home-note { color: var(--gold); }
+.ch16-game button {
+  font: inherit; color: var(--gold); background: #17150f; border: 1px solid var(--rule); border-radius: .25rem;
+  cursor: pointer; min-height: 44px; padding: .55rem 1rem; letter-spacing: .055em;
+}
+.ch16-game button:hover { background: #2a2315; }
+.ch16-game button:focus-visible { outline: 2px solid #fff0c0; outline-offset: 4px; }
+.ch16-game #ch16-shield { touch-action: none; }
+.ch16-game .controls button[aria-busy=true] { border-color: #759a71; color: #e1f6ce; }
+.ch16-game .home-frame img { transition: transform .65s ease, filter .4s ease; transform-origin: var(--origin, 50% 50%); }
+.ch16-game .home-frame.viewing img { transform: scale(1.55); }
+.ch16-game .home-frame[data-view="clock"] img { filter: saturate(.86) brightness(.86); }
+.ch16-game .hotspot { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: grid; place-items: center; min-width: 44px; padding: 0; font-size: 1.08rem; border-radius: 50%; background: #100e0bc9; border-color: #af945a; }
+.ch16-game .hotspot[data-item="bag"] { --x: 27%; --y: 83%; }
+.ch16-game .hotspot[data-item="photos"] { --x: 29%; --y: 25%; }
+.ch16-game .hotspot[data-item="clock"] { --x: 69%; --y: 11%; }
+.ch16-game .home-frame.viewing .hotspot { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ch16-game .home-frame img { transition: none; }
+}
