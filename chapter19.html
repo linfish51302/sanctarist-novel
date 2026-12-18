@@ -71,6 +71,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter19-games/game.css">
+    <script src="chapter19-games/game.js" defer></script>
 </head>
 <body>
 
@@ -224,15 +226,24 @@
             <p>那聲音溫和而宏亮，在寬闊的空間裡緩緩迴盪。</p>
             <p>「你們早已受到拉比聖術的潔淨。能以凡人之身踏入此地，已足以表明你們的資格。」</p>
             <p>柴克猛然抬頭。</p>
+
+            <div class="ch19-game" role="group" aria-label="主殿門前">
+            <div id="ch19-gate" class="frame" role="img" aria-label="安娜、柴克和克里斯站在寇德薩拉緊閉的主殿門前">
+                  <img src="chapter19-games/gate-1.webp" alt="" width="960" height="540">
+                  <img src="chapter19-games/gate-2.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter19-games/gate-3.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter19-games/gate-4.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter19-games/gate-5.webp" alt="" width="1440" height="810" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch19-look" type="button">✦ 抬頭</button>
+                  <span id="ch19-gate-note" role="status"></span>
+                </div>
+            </div>
+
             <p>大門上方，一道人影靜靜佇立在金色光芒之中。</p>
             <p>下一瞬間——</p>
             <p>一對巨大的金色羽翼，在那道身影背後緩緩展開。</p>
-
-            <!-- 🌟 第一張插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter19-1re.png" alt="第十九章插圖一">
-                <div class="illustration-caption">✦ CHAPTER XIX ARTWORK I ✦</div>
-            </div>
 
             <p>耀眼的光芒灑落，照亮整條長廊。</p>
             <p>三兄妹下意識抬手遮住眼睛。</p>
@@ -466,6 +477,20 @@
             <p>「如果迦勒還在……」</p>
             <p>他的眼眶微微泛紅。</p>
             <p>「我想，他也會支持我的。」</p>
+
+            <div class="ch19-game" role="group" aria-label="最後一步">
+            <div id="ch19-trial" class="frame" role="img" aria-label="柴克握著帶有金色雷光的右拳，望向遠處的基路伯">
+                  <img src="chapter19-games/trial-1.webp" alt="" width="960" height="540">
+                  <img src="chapter19-games/trial-2.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter19-games/trial-3.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter19-games/trial-4.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch19-step" type="button">✦ 再往前一步</button>
+                  <span id="ch19-trial-note" role="status"></span>
+                </div>
+            </div>
+
             <p>他踏出一步。</p>
             <p>接著，向前衝去。</p>
             <p>最後一次。</p>
@@ -489,12 +514,6 @@
             <p>基路伯就在面前。</p>
             <p>天使握住他的拳頭。</p>
             <p>將自己的臉頰，輕輕靠了上去。</p>
-
-            <!-- 🌟 第二張插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter19-2new.png" alt="第十九章插圖二">
-                <div class="illustration-caption">✦ CHAPTER XIX ARTWORK II ✦</div>
-            </div>
 
             <p>「你贏了。」</p>
             <p>柴克怔怔看著祂。</p>
