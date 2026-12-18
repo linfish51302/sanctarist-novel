@@ -71,6 +71,8 @@
             opacity: 0.75;
         }
     </style>
+    <link rel="stylesheet" href="chapter18-games/game.css">
+    <script src="chapter18-games/game.js" defer></script>
 </head>
 <body>
 
@@ -327,6 +329,20 @@
             <p>他看向眼前的屏障。</p>
             <p>深吸一口氣。</p>
             <p>右手握拳。</p>
+
+            <div class="ch18-game" role="group" aria-label="柴克聚雷打裂光牆">
+            <div id="ch18-barrier" class="frame" role="img" aria-label="從柴克的視角望向封住洞口的綠色光牆">
+                  <img src="chapter18-games/barrier-1.webp" alt="" width="960" height="540">
+                  <img src="chapter18-games/barrier-2.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter18-games/barrier-3.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter18-games/barrier-4.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch18-charge" type="button">✦ 凝聚雷光</button>
+                  <span id="ch18-charge-note" role="status">按住聚雷，鬆手出拳。也可輕點播放。</span>
+                </div>
+            </div>
+
             <p>金色雷光逐漸聚集。</p>
             <p>這一次，他沒有胡亂揮拳。</p>
             <p>而是將注意力集中在掌心的電流上。</p>
@@ -456,10 +472,17 @@
             <p>安娜一怔。</p>
             <p>細小的光點從艾克的肩膀、手臂與衣角升起。</p>
 
-            <!-- 🌟 插圖 -->
-            <div class="chapter-illustration">
-                <img src="chapter18-2re.png" alt="第十八章插圖">
-                <div class="illustration-caption">✦ CHAPTER XVIII ARTWORK ✦</div>
+            <div class="ch18-game" role="group" aria-label="沼澤裡的告別">
+            <div id="ch18-farewell" class="frame" role="img" aria-label="安娜望著沼澤裡的艾克和黑金足球">
+                  <img src="chapter18-games/farewell-1.webp" alt="" width="960" height="540">
+                  <img src="chapter18-games/farewell-2.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter18-games/farewell-3.webp" alt="" width="960" height="540" hidden>
+                  <img src="chapter18-games/farewell-4.webp" alt="" width="960" height="540" hidden>
+                </div>
+                <div class="controls">
+                  <button id="ch18-watch" type="button">✦ 望向艾克</button>
+                  <span id="ch18-farewell-note" role="status"></span>
+                </div>
             </div>
 
             <p>他整個人逐漸變得透明。</p>
