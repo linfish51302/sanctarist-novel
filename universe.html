@@ -85,7 +85,6 @@
 @media(max-height:500px) and (orientation:landscape){.hero-brand{top:12px;left:20px;width:120px}.hero-logo{max-height:84px}.hero-nav-bar{margin-bottom:12px}.hero-actions{margin-bottom:4px}.video-toggle{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero-nav-item:hover,.showcase-card:hover,.book-item.unlocked:hover,.primary:hover,.secondary:hover,.ig-action-btn:hover,.magic-circle-container:hover .magic-circle-img,.element-hotspot:hover{transform:none}.showcase-card:hover img,.book-item.unlocked:hover img{transform:none}}
 
-
 /* 2.2 — ambient luminous particles and breathing title halos */
 .ambient-photons {
   position: fixed; inset: 0; z-index: 4; overflow: hidden;
@@ -107,7 +106,6 @@
   88% { opacity: calc(var(--opacity) * .6); }
   100% { transform: translate3d(var(--sway),-117vh,0); opacity: 0; }
 }
-/* Separate soft halo: the metallic text and its existing decorative rule remain unchanged. */
 .universe-title-main,.universe-main-title,.reading h2,.reading h3,
 .universe-return-title,.scene-caption span,.element-modal h4 {
   position: relative; isolation: isolate;
@@ -148,7 +146,6 @@ body.ambient-paused .element-modal h4::before { animation-play-state: paused; }
  .element-modal h4::before{animation:none!important;opacity:.4;transform:none}
 }
 
-
 /* 2.3 — centered hero brand, refined centered glow and interactive instructions */
 .hero-brand{
  position:relative;top:auto;left:auto;width:clamp(210px,27vw,400px);
@@ -160,7 +157,6 @@ body.ambient-paused .element-modal h4::before { animation-play-state: paused; }
 .hero-content{justify-content:flex-end}
 .hero-nav-bar{margin-bottom:22px}
 .hero-overlay{background:linear-gradient(0deg,#0a0d10 0%,#0a0d10b5 16%,#0a0d1035 39%,transparent 66%)}
-/* Keep centered headline and subheading together; center its own halo, not the box. */
 .contact-box h3{width:fit-content;max-width:100%;margin:0 auto 12px;text-align:center}
 .contact-box h3::before{
  left:50%;top:50%;width:100%;height:2.5em;
@@ -175,7 +171,6 @@ body.ambient-paused .element-modal h4::before { animation-play-state: paused; }
  text-align:center;font-family:var(--latin);font-weight:500;font-size:clamp(.62rem,.85vw,.82rem);
  letter-spacing:.17em;line-height:1.7;color:#c9b58c;margin:0 auto 30px;
 }
-/* Small, unmistakable guidance text; gold remains legible during the pulse. */
 .reading p.interaction-hint,.reading .reading-order-tip{
  text-align:center;font-family:var(--serif);font-weight:600;
  font-size:clamp(.76rem,1.05vw,.92rem);line-height:1.85;letter-spacing:.055em;
@@ -214,7 +209,6 @@ body.ambient-paused .interaction-hint,body.ambient-paused .reading-order-tip{ani
  .interaction-hint,.reading-order-tip{animation:none!important}
 }
 
-
 /* 2.4 — larger floating official logo; no duplicate reading buttons */
 .hero-brand{
  width:clamp(420px,54vw,800px);
@@ -251,8 +245,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
  .hero-logo{animation:none!important;transform:none;will-change:auto}
 }
 
-
-
 /* 2.5: new public lore illustrations, retaining the established visual system */
 .lore-visual{margin:24px 0 32px;position:relative;overflow:hidden;border:1px solid #b8955366;border-radius:5px;background:#0b0d10;box-shadow:0 10px 30px #0008}
 .lore-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -260,6 +252,15 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
 .lore-subtitle{font-family:var(--latin);font-size:clamp(.63rem,.9vw,.8rem);letter-spacing:.15em;color:#c9b58c;line-height:1.6}
 @media(max-width:760px){.lore-visual{margin:18px 0 24px}.lore-subtitle{letter-spacing:.1em}}
 
+/* 2.6: embedded Sanctarist quiz & fullscreen dialog */
+.quiz-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 22px}
+.quiz-frame-box{position:relative;border:1px solid #b8955366;border-radius:8px;overflow:hidden;background:#070605;box-shadow:0 12px 34px #0009;height:min(78svh,760px)}
+.quiz-frame-box iframe{width:100%;height:100%;border:0;display:block}
+.quiz-modal{width:min(1040px,96vw);height:min(92svh,900px);padding:0;border:1px solid var(--gold);border-radius:10px;background:#070605;color:var(--ink);overflow:hidden;margin:auto}
+.quiz-modal::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.quiz-modal-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d1014;font-family:var(--latin);letter-spacing:.16em;color:var(--gold)}
+.quiz-modal iframe{width:100%;height:calc(100% - 50px);border:0;display:block}
+@media(max-width:760px){.quiz-frame-box{height:min(82svh,680px)}}
 </style>
 </head>
 <body>
@@ -298,7 +299,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
         <div class="hero-content">
             <div class="hero-brand"><img src="logo-main.png" alt="聖術師 THE SANCTARIST 總 Logo" class="hero-logo">
             
-            <!-- 完美置中的精緻金屬飾線標題 -->
             <div class="universe-title-wrapper">
                 <div class="universe-title-container">
                     <div class="title-line"></div>
@@ -308,7 +308,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                 <div class="universe-title-sub">THE SANCTARIST UNIVERSE</div>
             </div></div>
 
-            <!-- 無框質感導覽列 -->
             <nav class="hero-nav-bar">
                 <a href="#section-elements" class="hero-nav-item">
                     <span class="cn-title">六大元素</span>
@@ -326,6 +325,10 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                     <span class="cn-title">反派勢力</span>
                     <span class="en-title">VILLAIN</span>
                 </a>
+                <a href="#section-quiz" class="hero-nav-item">
+                    <span class="cn-title">聖術師測驗</span>
+                    <span class="en-title">QUIZ</span>
+                </a>
                 <a href="#section-works" class="hero-nav-item">
                     <span class="cn-title">探索聖術師系列作品</span>
                     <span class="en-title">SERIES WORKS</span>
@@ -333,8 +336,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             </nav><button class="video-toggle" type="button" aria-pressed="false">播放背景影片</button>
         </div>
     </header><main id="main"><section class="chapter "><div class="scene"><img src="universe-assets/universe-multiverse.webp" alt="" loading="lazy" decoding="async"><div class="scene-caption"><small>PROLOGUE · 00</small><span>世界之間</span></div></div><div class="reading">
-            
-            
             <div class="universe-title-section">
                 <div class="universe-main-title">你相信多元宇宙嗎？</div>
                 <div class="universe-sub-title">DO YOU BELIEVE IN THE MULTIVERSE?</div>
@@ -352,7 +353,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>然而，無論身處哪一個世界，無論人們如何稱呼祂，有一件事始終不曾改變——</p>
             <p>祂依然是那位愛著人類的神。</p>
             <p>而祂的愛，始終如一，直到永恆。</p>
-            
             </div></section><section class="chapter "><div class="scene"><img src="universe-assets/universe-creation.webp" alt="" loading="lazy" decoding="async"><div class="scene-caption"><small>GENESIS · 01</small><span>萬物的起源</span></div></div><div class="reading"><p class="center-text">歡迎來到——《聖術師》宇宙。<br><span>THE SANCTARIST UNIVERSE</span></p>
 
             <p>在世界誕生之初，神創造了天地萬物，並以六種神聖元素建立世界的秩序。</p>
@@ -364,16 +364,11 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>這份力量，被稱為「聖術」。</p>
             <p>而這六位最初的守護者的後代子嗣也各自繼承了駕馭神聖元素的能力。</p>
             <p>這些人被稱為『聖術師』。</p>
-
-            
             </div></section><section class="chapter plain"><div class="reading"><h2 id="section-elements">六大神聖元素與聖術陣<br><span>THE SIX SACRED ELEMENTS</span></h2>
-            
             <p class="interaction-hint">觸碰聖術陣上的元素，探索各自的神聖力量。</p>
 
-            
             <div class="magic-circle-container">
                 <img src="magic-circle.png" alt="聖術師神祕魔法陣" class="magic-circle-img">
-                
                 <button class="element-hotspot hotspot-lightning" onclick="showElement('lightning')">
                     <span class="cn-text">雷</span><span class="en-text">LIGHTNING</span>
                 </button>
@@ -394,13 +389,10 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                 </button>
             </div>
 
-            
             <div id="element-modal" class="element-modal" hidden aria-live="polite">
                 <button class="close-modal" onclick="closeModal()">✕ 關閉</button>
                 <div id="element-modal-content"></div>
             </div>
-
-            
 
             <h3>六大元素的血脈傳承</h3>
             <p>在《聖術師》的世界裡，六大元素並非能夠自由選擇或學習的力量，而是透過血脈世代傳承的天賦。</p>
@@ -411,10 +403,7 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>六大元素各有擅長的聖術領域，卻可能透過不同的元素之力，達成相似的效果。真正區分聖術師的，不只是他們能做到什麼，更在於他們運用的是哪一種力量。</p>
             <p>除此之外，還存在著凌駕六大元素之上的「禁術」。這類聖術不受單一元素的限制，卻必須以特殊且沉重的代價換取力量。</p>
             <p>六種元素，同一個源頭；不同的血脈，各自承載著獨一無二的力量。</p>
-
-            
             </div></section><section class="chapter reverse"><div class="scene"><img src="universe-assets/universe-rabbi.webp" alt="" loading="lazy" decoding="async"><div class="scene-caption"><small>RABBI · 03</small><span>祂行走於人間</span></div></div><div class="reading"><h2 id="section-rabbi">聖術師拉比<br><span>RABBI · THE DIVINE AND THE HUMAN</span></h2>
-            
             <p>在無數世界誕生以前，祂便已經存在，也是世界上的第一位聖術師。</p>
             <p>祂是萬物的創造者，也是六大元素的源頭。</p>
             <p>在《聖術師》的世界中，人們稱祂為——拉比（Rabbi）。</p>
@@ -426,7 +415,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>祂並非高高在上地俯視人間的苦難，而是親自走入這個充滿裂痕的世界，與人們一同生活。</p>
             <p>祂更以聖術師的身分行走世間，成為唯一一位能夠同時運用六大元素之力的聖術師。祂與當時的聖術師並肩作戰，對抗侵蝕世界的黑暗，也在一次次的同行與教導中，讓跟隨祂的聖術師們逐漸明白——</p>
             <p>聖術真正的意義，不僅在於力量本身，更在於如何運用這份力量去愛與守護。</p>
-
             <p>當黑暗逐漸侵蝕祂所創造的世界，拉比選擇以自己作為代價，施展了改變世界命運的偉大聖術——「贖罪祭」。</p>
             <p>祂承擔原本落在人類身上的罪與死亡，並在第三日從死亡中復活。</p>
             <p>這場贖罪祭不僅帶來救贖，也使「神之靈」降臨世間，讓聖術師得以透過自身對祂信仰，展現出前所未有的力量。</p>
@@ -445,10 +433,7 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>從此，六翼的傳承跨越世代，在漫長的歷史中延續，成為拉比與聖術師之間永不斷絕的約定。</p>
             <p>六片羽翼，六種元素，六位繼承者。</p>
             <p>即使祂已返回自己的國度，祂的應許仍在世間延續。</p>
-
-            
             </div></section><section class="chapter plain"><div class="reading"><h2 id="section-types">聖術師的三大類型<br><span>THE THREE TYPES OF SANCTARISTS</span></h2>
-            
             <p>在古老的年代，聖術師只能運用血脈所繼承的六大元素，以最原始的方式駕馭雷、土、火、木、風與水。</p>
             <p>直到聖術師拉比使用了最偉大的聖術『贖罪祭』後，徹底改寫了聖術的歷史。</p>
             <p>隨著拉比完成贖罪祭，「神之靈」降臨世間，讓聖術師與元素之間的關係迎來前所未有的轉變。</p>
@@ -458,7 +443,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
 
             <p class="interaction-hint">選擇一種聖術師，探索信、望、愛如何具現化。</p>
 
-            
             <div class="showcase-grid">
                 <button class="showcase-card active" id="card-artifact" onclick="selectType('artifact')" type="button" aria-pressed="true">
                     <img src="type-artifact-2.png" alt="術器使" loading="lazy">
@@ -471,7 +455,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                 <span>靈獸使 · 愛</span></button>
             </div>
 
-            
             <div id="showcase-panel" class="showcase-panel">
                 <div id="content-artifact">
                     <h3>術器使（ARTIFACT SANCTARIST ）</h3>
@@ -501,7 +484,7 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                     <p>那是一片充滿奇異生命的神祕樂土。</p>
                     <p>傳說中的龍、鳳凰、麒麟、獨角獸，以及世界各地神話中出現的許多奇異生物，都能在這片樂土中找到牠們的身影。</p>
                     <p>這些生物被稱為「靈獸」。</p>
-                    <p>在伊甸園中，聖術師有機會與其中一隻靈獸締結一生的契約。自此，兩個不同的生命將共享靈魂與聖術，成為彼此不可分割的夥伴。</p>
+                    <p>在伊甸園中，聖術師有機會與其中一隻靈獸締結一生的契約。自此，兩個不同的生命將共享靈魂與聖術，成為彼此不可分割的合作夥伴。</p>
                     <p>契約締結後，靈獸的外貌與能力會受到聖術師所屬元素的影響，展現出獨一無二的姿態。當面臨惡魔等強大敵人時，靈獸更能變化為巨大或威猛的戰鬥形態，與主人並肩作戰。</p>
                     <p>例如，雷之聖術師稻妻凜與一隻白色九尾狐締結契約後，九尾狐的毛髮轉化為金黃色，並獲得使用雷之聖術的能力。</p>
                     <p>然而，這份契約一生只能締結一次。</p>
@@ -510,12 +493,7 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                     <blockquote>愛，是因為知道自己被深深愛著，所以願意將生命與力量分享給另一個生命。</blockquote>
                 </div>
             </div>
-
-            
-
-            
             </div></section><section class="chapter "><div class="scene"><img src="universe-assets/universe-fractures.webp" alt="" loading="lazy" decoding="async"><div class="scene-caption"><small>THE FRACTURES · 05</small><span>光與暗的裂痕</span></div></div><div class="reading"><h2 id="section-fractures">世界的裂痕<br><span>THE FRACTURES OF CREATION</span></h2>
-            
             <p>在世界誕生之初，六大元素交織出萬物的秩序。</p>
             <p>那是一個原本美好而完整的世界，直到某一天，一場來自黑暗的誘惑，使這份完美出現了第一道裂痕。</p>
             <p>從那一刻起，一股原本不屬於這個世界的黑暗力量開始滋生。</p>
@@ -560,9 +538,7 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>然而，修正法則並非無所不能。</p>
             <p>它能修正惡魔造成的漏洞，卻無法修正人類自己做出的選擇。</p>
             <p>當一個人出於自己的意志選擇傷害、背叛，甚至主動接受黑暗的誘惑，這些行為所造成的後果，便不再是世界能夠輕易抹除的異常。</p>
-            
             <p>而當擁有神聖元素之力的聖術師，選擇背離原本守護世界的使命，轉而投向黑暗時，他們便有了另一個稱呼——<span>巫師（Sorcerers）</span>。</p>
-            
             <p>對聖術師而言，最令人畏懼的，或許從來不只是惡魔本身。</p>
             <p>而是那些明明擁有選擇的自由，卻決定讓黑暗進入自己生命的人。</p>
             <p>世界能夠修復黑暗留下的裂痕，卻無法抹去人心親自做出的選擇。</p>
@@ -577,28 +553,40 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
             <p>誰能成為烙印者，唯有創造世界的神能夠決定。</p>
             <p>在這個連記憶都可能被世界修正的時代，他們是少數能夠記住隱藏真相的普通人。</p>
             <blockquote>「沒有聖術的力量，卻被允許記住聖術的存在。」</blockquote>
+            </div></section><section class="chapter plain"><div class="reading"><h2 id="section-quiz">聖術師測驗<br><span>SANCTARIST ELEMENT QUIZ</span></h2>
+            <p class="interaction-hint">完成測驗，看看你的血脈與信念會回應哪一種聖術力量。</p>
 
-            
+            <div class="quiz-toolbar">
+                <a href="./quiz.html" target="_blank" rel="noopener noreferrer" class="secondary">獨立視窗開啟</a>
+                <button type="button" class="primary" id="open-quiz-modal">沉浸式全螢幕作答</button>
+            </div>
+
+            <div class="quiz-frame-box">
+                <iframe
+                    id="quiz-frame"
+                    src="./quiz.html"
+                    title="聖術師測驗"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
             </div></section><section class="chapter plain"><div class="reading"><div class="universe-return-section" id="section-works">
                 <div class="universe-return-title">探索聖術師宇宙作品</div>
                 <div class="universe-return-subtitle">CHOOSE YOUR CHAPTER IN THE SANCTARIST UNIVERSE</div>
                 <div class="reading-order-tip">✦ 閱讀建議：建議先看<strong>《聖術師：失落的繼承者》</strong>，再接續<strong>《聖術師：返鄉》</strong>體驗更完整 ✦</div>
                 
                 <div class="books-grid">
-                    
                     <a href="https://linfish51302.github.io/sanctarist-novel/index.html" class="book-item unlocked recommended">
                         <span class="recommended-badge">建議先看</span>
                         <img src="4.png" alt="聖術師：失落的繼承者" loading="lazy">
                         <div class="book-title-tag">失落的繼承者</div>
                     </a>
 
-                    
                     <a href="https://linfish51302.github.io/sanctartist-homecoming/" class="book-item unlocked">
                         <img src="5.png" alt="聖術師：返鄉" loading="lazy">
                         <div class="book-title-tag">返鄉</div>
                     </a>
 
-                    
                     <div class="book-item locked">
                         <img src="book-cover-8.png" alt="聖術師：假面舞者" loading="lazy">
                         <div class="lock-overlay">
@@ -608,7 +596,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                         <div class="book-title-tag">假面舞者</div>
                     </div>
 
-                    
                     <div class="book-item locked">
                         <img src="book-cover-7.png" alt="聖術師：冰王子" loading="lazy">
                         <div class="lock-overlay">
@@ -619,8 +606,6 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                     </div>
                 </div>
             </div>
-
-            
             </div></section><section class="chapter plain"><div class="reading"><div class="contact-box">
                 <h3>讓故事，跨越文字的界線。</h3>
                 <p class="contact-subtitle">BEYOND THE PAGES, INTO NEW WORLDS.</p>
@@ -639,8 +624,17 @@ body.ambient-paused .hero-logo{animation-play-state:paused}
                     點我聯絡
                 </a>
             </div>
+        </div></section></main>
 
-        </div></section></main><footer>THE SANCTARIST UNIVERSE · WHITE MAGIC ART STUDIO</footer><script>const elementData = {
+<dialog id="quiz-modal" class="quiz-modal" aria-label="聖術師測驗全螢幕視窗">
+  <div class="quiz-modal-bar">
+    <span>THE SANCTARIST QUIZ</span>
+    <button type="button" class="close-modal" id="close-quiz-modal">✕ 關閉</button>
+  </div>
+  <iframe id="quiz-modal-frame" src="" title="聖術師測驗全螢幕"></iframe>
+</dialog>
+
+<footer>THE SANCTARIST UNIVERSE · WHITE MAGIC ART STUDIO</footer><script>const elementData = {
                     lightning: {
                         title: "⚡ 雷之聖術師｜LIGHTNING SANCTARIST",
                         text: "擅長守護與封印聖術，能夠建立強大的防護結界，或透過鎖鑰等聖術保護重要的人事物，阻止外界力量的侵入與干涉。<br><br>雷之聖術師更擁有與生俱來的敏銳反應與驚人速度，能在危險發生的瞬間迅速行動，展現超乎常人的反應能力。<br><br><blockquote>雷，是劃破黑暗的光芒，也是守護所愛的力量。</blockquote>"
@@ -691,8 +685,15 @@ const progress=document.querySelector('.progress');
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+ (max>0?scrollY/max:0)+')';}
 addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
 
-// Pause decorative animations while this tab is hidden.
-function syncAmbient(){document.body.classList.toggle('ambient-paused',document.hidden);}
+const quizModal=document.getElementById('quiz-modal');
+const quizModalFrame=document.getElementById('quiz-modal-frame');
+const openQuizModalBtn=document.getElementById('open-quiz-modal');
+const closeQuizModalBtn=document.getElementById('close-quiz-modal');
+function syncAmbient(){document.body.classList.toggle('ambient-paused',document.hidden||Boolean(quizModal&&quizModal.open));}
+openQuizModalBtn?.addEventListener('click',()=>{quizModalFrame.src='./quiz.html';quizModal.showModal();syncAmbient();});
+function closeQuizModal(){quizModal.close();quizModalFrame.src='';syncAmbient();}
+closeQuizModalBtn?.addEventListener('click',closeQuizModal);
+quizModal?.addEventListener('cancel',(e)=>{e.preventDefault();closeQuizModal();});
 document.addEventListener('visibilitychange',syncAmbient);syncAmbient();
 </script>
 </body>
